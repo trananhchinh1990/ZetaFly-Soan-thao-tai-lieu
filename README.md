@@ -1,5 +1,7 @@
 # ZetaFly – Soạn thảo tài liệu
 
+> Kho này được chia sẻ cho cộng đồng. Bạn cứ tự do dùng, sửa và chia sẻ lại, để lan tỏa sự tích cực và tình yêu học tập.
+
 Kho kĩ năng soạn tài liệu Toán bằng LaTeX: quy tắc, mẫu và công cụ kiểm tra. Dùng được với nhiều công cụ AI khác nhau, và người soạn cũng dùng trực tiếp được.
 
 ## Hai dạng tài liệu
@@ -40,3 +42,8 @@ Tệp gộp không chứa `.cls`, `.sty`: AI chỉ cần viết nội dung, còn
 1. Tạo thư mục mới có `SKILL.md`, `QUY_TAC_*.md`, `mau/`, `cong-cu/`.
 2. Thêm một dòng vào bảng trong `AGENTS.md` và `README.md`, một mục vào `gop_ngu_canh.py`.
 3. Chỉ ghi quy tắc đã được duyệt qua tài liệu thật; ghi cả phương án đã thử và bỏ.
+
+## Giấy phép
+Toàn bộ kho dùng giấy phép [CC BY 4.0](LICENSE) ([bản tóm tắt](https://creativecommons.org/licenses/by/4.0/deed.vi)). Bạn được dùng, sửa, chia sẻ lại, kể cả cho mục đích thương mại, miễn là ghi nguồn và nói rõ nếu có sửa đổi. Cách ghi:
+
+> Nguồn: ZetaFly – Soạn thảo tài liệu, https://github.com/trananhchinh1990/ZetaFly-Soan-thao-tai-lieu, giấy phép CC BY 4.0.
