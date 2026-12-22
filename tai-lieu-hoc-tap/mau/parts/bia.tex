@@ -1,0 +1,18 @@
+% Trang bia: chi khai bao thong so; giao dien trong zetafly.cls (\mdbia)
+\mdset{
+  bia/mon={TOÁN 12},
+  bia/chuong={CHƯƠNG ...\\[2pt] TÊN CHƯƠNG},
+  bia/danh-muc={\textbf{Bài 1.} Tên bài\\ Ôn tập chương \ $\bullet$ \ Đề 01},
+  bia/chan={Lý thuyết \ $\bullet$ \ Ví dụ \ $\bullet$ \ Bài tập \ $\bullet$ \ Đề ôn tập},
+}
+% Hinh minh hoa rieng cua chuong (TikZ, dat duoi hop tieu de "box", can giua trang)
+\renewcommand{\mdbiaminhhoa}{%
+\begin{scope}[shift={([xshift=-4.3cm,yshift=-7.2cm]box.south)},scale=1.22]
+    \fill[mdteal!45] (1.2,0) -- plot[domain=1.2:5.6,samples=60,smooth] (\x,{2.4+1.1*sin(deg(0.95*\x-0.4))}) -- (5.6,0) -- cycle;
+    \draw[dkteal,line width=1.6pt] plot[domain=0.3:6.6,samples=80,smooth] (\x,{2.4+1.1*sin(deg(0.95*\x-0.4))});
+    \draw[->,dkteal,line width=1pt] (-0.5,0) -- (7.4,0) node[below,text=ink] {$x$};
+    \draw[->,dkteal,line width=1pt] (0,-0.5) -- (0,4.4) node[left,text=ink] {$y$};
+    \node[below left,text=ink,font=\small] at (0,0) {$O$};
+    \node[below,text=ink] at (1.2,0) {$a$}; \node[below,text=ink] at (5.6,0) {$b$};
+  \end{scope}}
+\mdbia

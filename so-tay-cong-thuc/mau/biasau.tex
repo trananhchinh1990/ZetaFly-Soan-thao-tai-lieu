@@ -1,0 +1,14 @@
+% bia sau (trang cuoi, so trang phai la boi cua 4 de dong quyen)
+\clearpage
+\renewcommand{\sttai}{}% bo tai so chuong tren bia
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[c1] (current page.south west) rectangle (current page.north east);
+  \foreach \i in {1,...,10}{\fill[c\i!70!white] ([xshift={-(\i-1)*14.8mm}]current page.south east) rectangle ++(-14.8mm,9mm);}
+  \node[anchor=west,text=white,font=\stsans\bfseries\LARGE] at ([xshift=20mm-\bialech,yshift=-34mm]current page.north west) {Mười chủ đề Toán 11};
+  \draw[white,line width=1.2pt] ([xshift=21mm-\bialech,yshift=-42mm]current page.north west) -- ++(45mm,0);
+  \foreach \i/\t in {1/Hàm số và phương trình lượng giác,2/Dãy số. Cấp số cộng. Cấp số nhân,3/Giới hạn. Hàm số liên tục,4/Hàm số mũ và hàm số logarit,5/Đạo hàm,6/Quan hệ song song trong không gian,7/Quan hệ vuông góc trong không gian,8/Thống kê: mẫu số liệu ghép nhóm,9/Xác suất,10/Chuyên đề: Lý thuyết đồ thị}{
+    \node[fill=c\i!45!white,text=c1!70!black,rounded corners=1mm,minimum width=8mm,minimum height=6.4mm,inner sep=0pt,font=\stsans\bfseries] at ([xshift=25mm-\bialech,yshift={-46mm-\i*10.5mm}]current page.north west) {\i};
+    \node[anchor=west,text=white,font=\stsans] at ([xshift=32mm-\bialech,yshift={-46mm-\i*10.5mm}]current page.north west) {\t};}
+  \node[anchor=west,text=white!80!c1,font=\stsans\small] at ([xshift=20mm-\bialech,yshift=24mm]current page.south west) {Sổ tay công thức Toán 11};
+\end{tikzpicture}

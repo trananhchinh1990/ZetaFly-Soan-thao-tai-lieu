@@ -1,0 +1,53 @@
+% zf_giaitich.sty -- phan bo sung cho lop zetafly v2.2 (khong doi token nao cua lop). Nap sau \documentclass{zetafly}.
+% Dung cho tai lieu chia theo dang: tich phan, khung phuong phap, vi du mau, muc luc den ten dang.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{zf_giaitich}[2026/12/22 bo sung cho zetafly]
+\usetikzlibrary{calc,patterns,patterns.meta,positioning}
+\RequirePackage{needspace,bm}
+% ----- Cong thuc: phan so / tich phan co day du, can tren - duoi dau tich phan (nhu SGK) -----
+\AtBeginDocument{\everymath\expandafter{\the\everymath\displaystyle}%
+  \let\mdb@int\int \renewcommand{\int}{\mdb@int\limits}%
+  \let\mdb@left\left \renewcommand{\left}{\mathopen{}\mdb@left}%
+  \let\(\mdb@m}
+% cong thuc ngan (< nua dong) khong bi ngat dong
+\def\mdb@m#1\){\leavevmode\setbox\z@\hbox{$#1$}\ifdim\wd\z@<0.5\linewidth \box\z@ \else $#1$\fi}
+\binoppenalty=10000 \relpenalty=300 \tolerance=9999 \emergencystretch=3em
+\lineskiplimit=2pt \lineskip=3pt
+\AtBeginEnvironment{array}{\everycr{}}
+% ----- Khung phuong phap / doc them: cung kieu khung ly thuyet cua lop, khong ngat trang -----
+\newtcolorbox{mdppbox}{enhanced,colback=\mdtok{mau/khung-nen},colframe=\mdtok{mau/khung-vien},
+  boxrule=\mdtok{khung/vien},arc=\mdtok{khung/bo-goc},left=\mdtok{khung/dem-ngang},right=\mdtok{khung/dem-ngang},
+  top=\mdtok{khung/dem-doc},bottom=\mdtok{khung/dem-doc},before skip=\md@gl{khoi/khung-tren}+\parskip,after skip=\md@gl{khoi/khung-duoi}+\parskip}
+\newenvironment{mdkhungpp}[1]{\begin{mdppbox}\raggedright{\bfseries #1}\par}{\end{mdppbox}\par}
+% ----- Loi giai cua vi du mau: hien o CA hai ban -----
+\newcommand{\loigiaivd}[1]{\par\md@khoichu{loigiai}{loigiai}{\mdtok{loigiai/canh}}{\mdtok{loigiai/tieu-de}}{\raggedright#1\par}}
+% ----- Chi ban giao vien: nhan muc do / so bai SGK; ten nhom cau -----
+\newcommand{\mdthe}[1]{\ifmathdbhidesol\else{\itshape(#1)} \fi\ignorespaces}
+\newcommand{\mdmucgv}[1]{\ifmathdbhidesol\else\mdmuccon{#1}\fi}
+% ----- Anh dat trong dong (nhieu anh canh nhau) -----
+\newcommand{\mdanh}[2][0.3]{\includegraphics[width=#1\linewidth,valign=t]{#2}}
+% ----- Cot canh giua cho \mdbangrong: G{ti le}, Z (gian) -----
+\newcommand{\md@cao}{\rule[-11pt]{0pt}{29pt}}
+\newcolumntype{G}[1]{>{\centering\arraybackslash\md@cao}m{#1\linewidth}}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\renewcommand{\tabularxcolumn}[1]{m{#1}}
+% ----- Muc luc: phan > muc A, B > dang; muc nho va PHAN I-III chi vao bookmark -----
+\hypersetup{bookmarksdepth=4}
+\renewcommand{\mdsubtheory}[1]{\md@khoichu[\md@muc{paragraph}{#1}]{tieude-con}{tieude-con}{}{#1}}
+\renewcommand{\mdphande}[2]{\mdkieu{cau}\stepcounter{mdphande}\md@tren{khoi/phande-tren}{\mdtok{font/phande}\md@strut\md@muc{paragraph}{#1}#1 {\normalfont\itshape #2}\md@strut\par}\md@giu\md@duoi{khoi/phande-duoi}}
+% \mddang{ten trong muc luc}{TEN DANG IN HOA}
+\newcommand{\mddang}[2]{\md@khoichu[\md@muc{subsubsection}{#1}]{tieude-con}{tieude-con}{\centering}{#2}\mdkieu{cau}}
+\AtBeginDocument{\renewcommand{\contentsname}{MỤC LỤC}}
+\newcommand{\mdmuclucdang}{\clearpage{\setlength{\parskip}{0pt}\setcounter{tocdepth}{3}%
+  {\centering\large\bfseries MỤC LỤC\par}\vspace{6pt}\@starttoc{toc}}\clearpage}
+% ----- Kieu hinh dung chung (mathdb) -----
+\tikzset{
+  mdb/.style={line cap=round,line join=round,font=\small,inner sep=1.6pt},
+  mdb truc/.style={line width=0.5pt,-{Stealth[length=2.2mm,width=1.6mm]}},
+  mdb vach/.style={line width=0.45pt}, mdb dothi/.style={line width=0.9pt}, mdb dothi2/.style={line width=0.9pt,black!55},
+  mdb canh/.style={line width=0.6pt}, mdb phu/.style={line width=0.45pt,dash pattern=on 2.2pt off 1.6pt},
+  mdb xam/.style={fill=black!14}, mdb xam2/.style={fill=black!28},
+  mdb soc/.style={pattern={Lines[angle=45,distance=2.6pt,line width=0.35pt]},pattern color=black!70},
+  mdb diem/.style={fill=black}, mdb khung/.style={draw,line width=0.6pt,inner sep=4pt},
+}
+\endinput

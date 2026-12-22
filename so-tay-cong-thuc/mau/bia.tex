@@ -1,0 +1,48 @@
+% do lech sang phai cua noi dung bia: bu phan gay va le trang ben phai khi in A4 gap doi
+\newlength{\bialech}\setlength{\bialech}{4.5mm}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[c1] (current page.south west) rectangle (current page.north east);
+  \foreach \i in {1,...,10}{\fill[c\i!70!white] ([xshift={(\i-1)*14.8mm}]current page.south west) rectangle ++(14.8mm,9mm);}
+  \node[anchor=west,text=white,font=\stsans\large] at ([xshift=15mm+\bialech,yshift=-30mm]current page.north west) {SỔ TAY};
+  \node[anchor=west,text=white,font=\stsans\bfseries\fontsize{38}{44}\selectfont,align=left] at ([xshift=14mm+\bialech,yshift=-53mm]current page.north west) {CÔNG THỨC\\TOÁN 11};
+  \draw[white,line width=1.2pt] ([xshift=15mm+\bialech,yshift=-75mm]current page.north west) -- ++(45mm,0);
+  \node[anchor=north west,text=white,font=\stsans,align=left] at ([xshift=14mm+\bialech,yshift=-81mm]current page.north west) {Đại số và một số yếu tố giải tích\\Hình học và đo lường\\Thống kê và xác suất\\Chuyên đề: Lý thuyết đồ thị};
+  % 10 ky hieu dai dien 10 chu de (mau theo chu de)
+  \begin{scope}[shift={([xshift=26mm+\bialech,yshift=72mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{1}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,0)--(10,0) (0,-10)--(0,10); \draw (0,0) circle (8); \draw (0,0)--(50:8); \draw[dashed,line width=0.5pt] (50:8)--(50:8 |- 0,0); \draw (3,0) arc (0:50:3); \fill (50:8) circle (0.8);
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=50mm+\bialech,yshift=72mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{2}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(10,-8); \foreach \k/\y in {0/-6,1/-4.5,2/-2.5,3/0.5,4/5}{\fill (-8+4*\k,\y) circle (0.9); \draw[line width=0.4pt,dotted] (-8+4*\k,-8)--(-8+4*\k,\y);} \node[text=white!85!c\i,font=\footnotesize] at (-3,6) {$u_{n+1}$};
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=74mm+\bialech,yshift=72mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{3}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(10,-8) (-8,-10)--(-8,9); \draw[dashed,line width=0.5pt] (-8,4)--(10,4); \draw[line width=1.1pt] plot[domain=0:17,samples=40,smooth] ({-7+\x},{4-11/(1+0.45*\x)}); \node[text=white!85!c\i,font=\footnotesize] at (1,8) {$\lim$};
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=98mm+\bialech,yshift=72mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{4}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(10,-8) (-8,-10)--(-8,10); \draw[dashed,line width=0.5pt] (-10,-10)--(10,10); \draw[line width=1.1pt] plot[domain=-2:3.7,samples=40,smooth] ({-8+2.2*\x},{-8+2.2*pow(1.75,\x)}); \draw[line width=1.1pt] plot[domain=-2:3.7,samples=40,smooth] ({-8+2.2*pow(1.75,\x)},{-8+2.2*\x});
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=122mm+\bialech,yshift=72mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{5}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(10,-8) (-8,-10)--(-8,10); \draw[line width=1.1pt] plot[domain=-6:9,samples=40,smooth] (\x,{-6+0.17*(\x+5)*(\x+5)*0.55}); \fill (2,{-6+0.17*49*0.55}) circle (0.9); \draw (-6,{-6+0.17*49*0.55-8*0.17*7*0.55}) -- (10,{-6+0.17*49*0.55+8*0.17*7*0.55}); \node[text=white!85!c\i,font=\footnotesize] at (5,-5) {$f'$};
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=26mm+\bialech,yshift=44mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{6}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-9,3)--(3,3)--(9,9)--(-3,9)--cycle; \draw (-9,-8)--(3,-8)--(9,-2)--(-3,-2)--cycle; \draw[line width=0.5pt,dashed] (-6,4.5)--(5,4.5) (-6,-6.5)--(5,-6.5);
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=50mm+\bialech,yshift=44mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{7}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(4,-8)--(10,-1)--(-4,-1)--cycle; \draw (0,-4.5)--(0,10); \fill (0,-4.5) circle (0.8); \draw (0,-2.5)--(1.6,-2.5)--(1.6,-4.3);
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=74mm+\bialech,yshift=44mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{8}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-10,-8)--(10,-8); \foreach \x/\h in {-8/5,-4/10,0/15,4/9,8/4}{\draw (\x-2,-8) rectangle (\x+2,-8+\h);}
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=98mm+\bialech,yshift=44mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{9}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \draw (-3.5,0) circle (6.5); \draw (3.5,0) circle (6.5); \node[text=white!85!c\i,font=\footnotesize] at (-6,0) {$A$}; \node[text=white!85!c\i,font=\footnotesize] at (6,0) {$B$};
+  \end{scope}\end{scope}
+  \begin{scope}[shift={([xshift=122mm+\bialech,yshift=44mm]current page.south west)},x=1mm,y=1mm,line width=0.8pt,line cap=round,line join=round]\def\i{10}\tikzset{every path/.style={draw=c\i!45!white}}\colorlet{ink}{c\i!45!white}\begin{scope}[fill=ink]
+    \coordinate (a) at (-8,-6); \coordinate (b) at (-6,6); \coordinate (c) at (2,9); \coordinate (d) at (8,1); \coordinate (e) at (3,-8); \coordinate (f) at (-1,0); \draw (a)--(b)--(c)--(d)--(e)--(a) (b)--(f)--(d) (f)--(e) (c)--(f); \foreach \p in {a,b,c,d,e,f}{\fill (\p) circle (1.1);}
+  \end{scope}\end{scope}
+\end{tikzpicture}
+\input{thongtin}
+\clearpage
+% ---- cach dung ----
+\thispagestyle{empty}
+{\footnotesize\linespread{0.9}\selectfont\setlength{\parskip}{0pt}\setlength{\cftbeforesecskip}{1pt}\renewcommand{\cftsubsecfont}{\scriptsize\color{stmuc}}\renewcommand{\cftsubsecpagefont}{\scriptsize\color{stxam}}\tableofcontents\par}
+\clearpage

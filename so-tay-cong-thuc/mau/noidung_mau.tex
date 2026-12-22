@@ -1,0 +1,89 @@
+\clearpage
+\chuong[Đại số và một số yếu tố giải tích]{Tên ngắn}{Tên đầy đủ của chủ đề}
+
+\begin{lythuyet}{L11.LT.MAU}
+
+\muc{1}{Mục lớn: công thức và nhãn}
+
+\tieumuc{1.1}{Công thức trọng tâm và công thức thường}
+
+Lời dẫn là câu trọn ý, công thức đứng riêng một dòng. Công thức trọng tâm:
+
+\begin{ctn}\(P(A\cup B)=P(A)+P(B)-P(AB)\)\end{ctn}
+
+Công thức thường, không nền:
+
+\begin{ct}
+\(u_{k}=\dfrac{u_{k-1}+u_{k+1}}{2}\quad\text{với } k\ge 2\)
+\end{ct}
+
+\begin{luuy}
+
+\nhanluuy{Chú ý:} Nhãn và nội dung nằm trên cùng một dòng, cùng cỡ chữ với phần còn lại.
+
+\end{luuy}
+
+\tieumuc{1.2}{Bảng nhãn – công thức}
+
+\begin{nhanct}
+\ybul\textbf{Công sai:} & d=u_{n}-u_{n-1}\quad\text{với } n\ge 2\hangnhan
+\ybul\textbf{Số hạng tổng quát:} & u_{n}=u_{1}+(n-1)d\hangnhan
+\ybul\textbf{Tổng \(n\) số hạng đầu:} & S_{n}=\dfrac{n(u_{1}+u_{n})}{2}
+\end{nhanct}
+
+\tieumuc{1.3}{Hai cách căn thẳng hàng}
+
+\nhan{Nhóm công thức cùng dạng, chuỗi biến đổi: thẳng dấu =}
+
+\begin{ct}
+\(\begin{array}{r@{\;}l@{\qquad}r@{\;}l}
+\cos 2\alpha&=\cos^{2}\alpha-\sin^{2}\alpha & \sin 2\alpha&=2\sin\alpha\cos\alpha\\[\stdongcao]
+&=2\cos^{2}\alpha-1 & \tan 2\alpha&=\dfrac{2\tan\alpha}{1-\tan^{2}\alpha}
+\end{array}\)
+\end{ct}
+
+\nhan{Các công thức độc lập xếp cột: thẳng lề trái}
+
+\begin{ct}
+\(\begin{array}{@{}l@{\qquad\qquad}l@{}}
+\lim\dfrac{1}{n}=0 & \lim q^{n}=0\ \text{ nếu } |q|<1\\[\stdongcao]
+\lim c=c & \lim n^{k}=+\infty\quad (k\in\mathbb{N}^{*})
+\end{array}\)
+\end{ct}
+
+\tieumuc{1.4}{Ba cấp ý}
+
+\y{Ý cấp 1: tam giác màu chủ đề.}
+
+\yy{Ý cấp 2: vòng tròn rỗng, không dùng gạch ngang.}
+
+\yn{a)}{Ý có nhãn a), 1), TH1:, B1:.}
+
+\nhanl{Cách 1:} Nhãn chạy liền với nội dung.
+
+\muc{2}{Mục lớn: hình và bảng}
+
+\tieumuc{2.1}{Chữ trái, hình phải}
+
+\trphai{Khối chóp có diện tích đáy \(S\) và chiều cao \(h\) thì có thể tích là
+\begin{ct}\(V=\dfrac{1}{3}S\cdot h\)\end{ct}}{\begin{tikzpicture}[scale=0.8]
+\draw[mdb canh](0,0)--(1.2,-0.8)--(3,0)--(1.5,2.2)--cycle (1.2,-0.8)--(1.5,2.2);
+\draw[mdb phu](0,0)--(3,0) (1.5,2.2)--(1.5,-0.2);\end{tikzpicture}}
+
+\tieumuc{2.2}{Bảng khảo sát}
+
+\begin{bangkhaosat}{\(a>1\)}{\(0<a<1\)}
+\tenhang{Tập xác định} & \(\mathbb{R}\) & \(\mathbb{R}\)\\\hline
+\tenhang{Sự biến thiên} & Đồng biến trên \(\mathbb{R}\) & Nghịch biến trên \(\mathbb{R}\)\\\hline
+\ghichubang{Đồ thị luôn đi qua các điểm \((0;1)\) và \((1;a)\).}
+\end{bangkhaosat}
+
+\tieumuc{2.3}{Bảng công thức có phân số}
+
+\begin{bang}{|M{0.44\linewidth}|M{0.44\linewidth}|}\hline
+\dau Hàm số theo \(x\) & Hàm hợp \(u=u(x)\)\\\hline
+\hangcao{\hcthuong}\((x^{n})'=n\cdot x^{n-1}\) & \hangcao{\hcthuong}\((u^{n})'=n\cdot u^{n-1}\cdot u'\)\\\hline
+\hangcao{\hcphanso}\((\ln x)'=\frac{1}{x}\) & \hangcao{\hcphanso}\((\ln u)'=\frac{u'}{u}\)\\\hline
+\end{bang}
+
+\end{lythuyet}

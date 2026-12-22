@@ -1,0 +1,9 @@
+*.aux
+*.log
+*.out
+*.toc
+*.pdf
+*.synctex.gz
+__pycache__/
+ngu_canh_*.md
+.DS_Store
