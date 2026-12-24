@@ -63,6 +63,22 @@ if pdf.exists():
                 w,c=int(h[1]),int(h[2]); d=g[h.end():]; day=int(c*0.945); y=day-1
                 while y>0 and min(d[y*w+int(w*.09):y*w+int(w*.91)])>=235: y-=1
                 if (day-y)/day>0.10: rong.append((p,f'{(day-y)/day:.0%}'))
+    # so trang trong muc luc phai la trang that cua de muc (bo dong dau trang: do la tieu de chay)
+    T=R('pdftotext','-layout',str(pdf),'-').split('\f'); ML=[]; lech=[]; thieu=[]; dau=next((i for i,t in enumerate(T) if re.search(r'^\s*Mục lục\s*$',t,re.M)),None)
+    if dau is not None:
+        cuoi=dau
+        for i in range(dau,len(T)):
+            m=re.findall(r'^\s*(\d+\.\d+)\s+(\S.*?)[ .]*\.[ .]+\s*(\d+)\s*$',T[i],re.M)
+            if i>dau and not m: break
+            ML+=m; cuoi=i
+        for so,ten,tr in ML:
+            that=[i+1 for i,t in enumerate(T) if i>cuoi and re.search(r'^\s*(?:\d+\s+)?'+re.escape(so)+r'(\s{2,}\S|\s'+re.escape(ten[:8])+')','\n'.join(t.split('\n')[1:]),re.M)]
+            if not that: thieu.append(so)
+            elif int(tr) not in that: lech.append((so,f'muc luc {tr}, that {that[0]}'))
+        print(f'Muc luc: {len(ML)} de muc, {len(lech)} lech')
+        if not ML: bao('XEM','co trang Muc luc nhung khong doc duoc dong nao',[dau+1])
+    bao('LOI','so trang trong muc luc khac trang cua de muc (dung \\muc cua sotay.sty v4.1, bien dich du 3 lan)',lech)
+    bao('XEM','khong tim thay de muc cua muc luc trong bai',thieu)
     bao('XEM','de muc hoac cau dan (ket thuc bang dau hai cham) nam cuoi trang',mo)
     bao('XEM','chan trang trong hon 10% (keo noi dung trang sau len)',rong)
     bao('XEM','noi dung cham dong so trang',de)

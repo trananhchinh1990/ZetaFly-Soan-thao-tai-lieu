@@ -1,4 +1,4 @@
-# Quy tắc soạn sổ tay công thức: nội dung + giao diện + dòng lệnh (v2.0)
+# Quy tắc soạn sổ tay công thức: nội dung + giao diện + dòng lệnh (v2.1)
 
 Rút ra từ quá trình làm *Sổ tay công thức Toán 11* (v1 → v36), *Toán 10* (v1 → v15) và *Toán 12*, tháng 12/2026.
 
@@ -131,7 +131,7 @@ Công thức ngắn cùng loại xếp 2 cột thay vì 1 cột. Đại lượng
    - Bảng ngắn không kéo giãn hết dòng: bề rộng bằng tổng các cột (mm), bảng nằm giữa trang; các bảng cùng loại đứng gần nhau dùng chung bề rộng.
    - Ô: đệm trên = dưới = 1,3 mm, đệm ngang 6 pt, hàng thấp nhất 6,4 mm, chữ căn giữa theo chiều dọc; chữ ở cột nhãn dùng màu chủ đề.
    - Khi bảng sang trang: không để lẻ một hàng đầu hoặc một hàng cuối; bảng gộp cột chỉ tách trước hàng tiêu đề phụ (a > 0, a < 0).
-10. **Dấu ngoặc nhọn thẳng hàng:** các hệ điều kiện nằm ở nhiều hàng của cùng một cột phải thẳng mép trái dấu ngoặc, không căn giữa riêng từng ô.
+10. **Dấu ngoặc nhọn thẳng hàng:** các hệ điều kiện nằm ở nhiều hàng của cùng một cột phải thẳng mép trái dấu ngoặc, không căn giữa riêng từng ô. Lệnh: `\thang`, `\stdo` (C6).
 
 ### B7. Hình
 1. Hình đứng riêng: giữa trang; nhiều hình trên một hàng cách nhau 4 mm.
@@ -145,7 +145,7 @@ Công thức ngắn cùng loại xếp 2 cột thay vì 1 cột. Đại lượng
    - Cỡ kí hiệu: dấu vuông 1,4 mm (hình lớn 2 mm), cung góc 2,4–4 mm, vạch bằng nhau dài 1,7 mm.
    - Hình cùng hàng căn theo mốc (đáy đa giác, tâm đường tròn), chú thích trên một dòng.
 7. **Hình phải khớp công thức cạnh nó.** Tính thử trên hình: chiều vectơ theo tọa độ, bên nào của đường thẳng, thứ tự điểm.
-8. **Đường tiệm cận tô màu riêng** (Toán 12): đỏ `C62828`, nét 0,8 pt, nhãn phương trình cùng màu; đồ thị và trục giữ màu đen.
+8. **Đường tiệm cận tô màu riêng** (Toán 12): đỏ `C62828`, nét 0,8 pt, nhãn phương trình cùng màu; đồ thị và trục giữ màu đen. `sotay.sty` có sẵn màu tên `tcan`.
 
 ### B8. Ngắt trang
 0. **Logic dàn trang:** dàn nội dung sao cho chân trang ít khoảng trống nhất, không quan tâm ra bao nhiêu trang; kéo văn bản từ trang sau lên trang trước. Dàn xong mới đếm trang. Không giãn hay co nội dung để đạt số trang.
@@ -263,6 +263,15 @@ Khoảng cách dòng chỉ dùng `\stdongthap` (6pt) hoặc `\stdongcao` (9pt). 
 % bảng xét dấu: {hoành độ mm/nghiệm}{hoành độ mm/chữ trong khoảng}; bảng rộng 100 mm, cột nhãn 11 mm
 \stxetdau{40/{\(x_{1}\)},71/{\(x_{2}\)}}{25.5/{cùng dấu \(a\)},55.5/{trái dấu \(a\)},86/{cùng dấu \(a\)}}
 \stxetdau[7.8]{55.5/{$-\frac{b}{a}$}}{33/{trái dấu với \(a\)},78/{cùng dấu với \(a\)}}   % nghiệm là phân số
+{\renewcommand{\stnhanxd}{y'}\stxetdau{…}{…}}      % đổi nhãn hàng hai cho một bảng (mặc định f(x))
+
+% dấu ngoặc nhọn thẳng hàng: \stdo đo từng hệ của cột, \thang đặt hệ của hàng này vào hộp rộng bằng hệ rộng nhất
+\newcommand{\heA}{\(\begin{cases}…\end{cases}\)}\newcommand{\heB}{\(\begin{cases}…\end{cases}\)}
+\thang{\stdo{\heA}\stdo{\heB}}{\heA}               % ô hàng 1
+\thang{\stdo{\heA}\stdo{\heB}}{\heB}               % ô hàng 2
+
+% đường tiệm cận trong TikZ
+\draw[tcan,line width=0.8pt,dashed] (1,-3)--(1,3) node[tcan,right] {\(x=1\)};
 
 % khảo sát, so sánh hai trường hợp
 \begin{bangkhaosat}{\(a>1\)}{\(0<a<1\)}
@@ -290,6 +299,8 @@ Chỉ sửa trong `sotay.sty`, không sửa rải rác trong nội dung.
 | Khoảng cách dòng công thức | `\stdongthap`, `\stdongcao` |
 | Cỡ ảnh chung | `\sttile` |
 | Tỉ lệ cột chữ – hình | `\sttrai`, `\stphai` |
+| Màu đường tiệm cận | `\definecolor{tcan}` |
+| Nhãn hàng hai của bảng xét dấu | `\stnhanxd` |
 | Độ lệch nội dung bìa | `\bialech` (trong `bia.tex`) |
 
 ### C8. Không dùng
@@ -304,6 +315,9 @@ Chỉ sửa trong `sotay.sty`, không sửa rải rác trong nội dung.
 - Chèn hình TikZ hoặc hộp giữa trang làm tăng khoảng cách đoạn và xô các trang sau: bọc trong nhóm có `\parskip0pt\nointerlineskip`.
 - `\numexpr` chia có **làm tròn**; cần chia lấy phần nguyên thì dùng `\divide`.
 - `\enlargethispage` có thể đẩy chữ chạm số trang: xem lại chân trang sau khi dùng.
+- **Mục lục lệch một trang:** sau `\addcontentsline` có chỗ ngắt trang hợp lệ, đề mục sang trang sau còn số trang ghi trang trước. Phải có `\nobreak` ngay sau nó (`\muc` của `sotay.sty` v4.1 đã có). `kiem_sotay.py` so số trang trong mục lục với trang thật.
+- **Bảng `longtable` sang trang mà mất hàng tiêu đề:** bảng vừa khít trang bị bộ ngắt trang thường cắt lại, không lặp tiêu đề. Cách chữa: kết thúc hàng cuối bằng `\\ \noalign{\nobreak\kern0pt}` trước `\end{longtable}`; nếu vẫn bị thì tăng mức phạt ngắt trang ở `\hline` (`\LT@@hline`, sửa trong `\AtBeginDocument` vì `colortbl` định nghĩa lại lệnh này). Xem bằng mắt đầu mọi trang có bảng nối tiếp.
+- **Giảm `\arraystretch` của bảng làm bẹp hệ điều kiện trong ô:** `array`, `cases` bên trong thừa hưởng giá trị đó. Đặt lại `\renewcommand{\arraystretch}{1.05}` ngay trong ô.
 
 ---
 
@@ -314,7 +328,7 @@ Chỉ sửa trong `sotay.sty`, không sửa rải rác trong nội dung.
 3. Soạn ở vai giáo viên, rồi đọc lại ở vai học sinh để phản biện: tìm có nhanh không, có nhất quán không, có chỗ nào dễ hiểu nhầm không.
 4. Mỗi lần sửa tăng một số phiên bản và giữ bản trước để quay lại được.
 5. **Kiểm trước khi giao:**
-   - chạy `python3 -I cong-cu/kiem_sotay.py <thư mục nguồn>`: phải 0 lỗi, các dòng XEM thì nhìn lại;
+   - chạy `python3 -I cong-cu/kiem_sotay.py <thư mục nguồn>`: phải 0 lỗi (gồm số trang trong mục lục), các dòng XEM thì nhìn lại;
    - so với bản trước xem trang nào đổi, **so cả hình ảnh trang chứ không chỉ chữ (TT)**;
    - xem bằng mắt mọi trang có đổi và các trang ngay sau nó;
    - giải nén gói nguồn và biên dịch lại.

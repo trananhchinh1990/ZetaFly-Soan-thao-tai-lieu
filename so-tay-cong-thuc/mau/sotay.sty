@@ -1,6 +1,6 @@
 % sotay.sty -- giao dien SO TAY CONG THUC (kho A5), dung chung cho moi lop. Doi giao dien: chi sua token o dau tep.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{sotay}[2026/12/24 So tay cong thuc v4.0]
+\ProvidesPackage{sotay}[2026/12/24 So tay cong thuc v4.1]
 \RequirePackage{amsmath}\RequirePackage{mathptmx}\RequirePackage[no-math]{fontspec}\RequirePackage{amssymb,mathtools,mathrsfs,graphicx,xcolor,array,tabularx,colortbl,multicol,enumitem,etoolbox,needspace}
 \RequirePackage{multirow}
 \RequirePackage[export]{adjustbox}
@@ -21,6 +21,7 @@
 \definecolor{stxam}{HTML}{6B747C}
 \definecolor{stke}{HTML}{CFD6DC}
 \definecolor{stghi}{HTML}{4A545C}
+\definecolor{tcan}{HTML}{C62828}% duong tiem can va nhan phuong trinh cua no
 % mau 11 chu de
 \definecolor{c1}{HTML}{1D5FA7}\definecolor{c2}{HTML}{0B7A75}\definecolor{c3}{HTML}{6A4C9C}
 \definecolor{c4}{HTML}{A8432A}\definecolor{c5}{HTML}{2E7D4F}\definecolor{c6}{HTML}{A03565}
@@ -56,7 +57,7 @@
   \end{tcolorbox}}
 \newcommand{\muc}[3][\stdongmuc]{% [so dong can giu]{so}{ten}
   \par\Needspace{#1\baselineskip}\addvspace{9pt}\phantomsection\st@muc{\thestchuong.#2\ \ #3}
-  \addcontentsline{toc}{subsection}{\thestchuong.#2\ \ #3}%
+  \addcontentsline{toc}{subsection}{\thestchuong.#2\ \ #3}\nobreak% thieu \nobreak: de muc sang trang sau ma muc luc ghi trang truoc
   \begingroup\raggedright\stsans\bfseries\large\noindent\hangindent=11.5mm\hangafter=1
   \makebox[11.5mm][l]{\tikz[baseline=(n.base)]\node[fill=stch,text=white,rounded corners=1mm,inner xsep=4pt,inner ysep=2.5pt,font=\stsans\bfseries\normalsize] (n) {\thestchuong.#2};}%
   {\color{stmuc}#3}\par\endgroup
@@ -229,12 +230,19 @@
 \newcommand{\stnguyen}{\tcbset{stngat/.style={}}}\newcommand{\stroi}{\tcbset{stngat/.style={breakable}}}
 \newcommand{\sttmo}[2]{\tcolorbox[enhanced,stngat,center,width=\dimexpr#2+0.8pt\relax,arc=0.8mm,boxrule=0.4pt,colframe=stch!45,colback=white,colbacktitle=stch!70,coltitle=white,
   left=0mm,right=0mm,top=0mm,bottom=0mm,boxsep=0mm,lefttitle=0mm,righttitle=0mm,toptitle=0mm,bottomtitle=0mm,titlerule=0mm,pad at break=0mm,parbox=false,before skip=0pt,after skip=0pt,#1]\parindent0pt\parskip0pt\relax}
+% Ngoac nhon thang hang giua cac hang cua cung mot cot:
+% \thang{\stdo{he hang 1}\stdo{he hang 2}...}{he cua hang nay} -- hop rong bang he rong nhat, he canh trai trong hop
+\newlength{\st@rong}\newlength{\st@rongm}
+\newcommand{\stdo}[1]{\settowidth{\st@rongm}{#1}\ifdim\st@rongm>\st@rong\setlength{\st@rong}{\st@rongm}\fi}
+\newcommand{\thang}[2]{{\setlength{\st@rong}{0pt}#1\makebox[\st@rong][l]{#2}}}
 % phep chia da thuc dat tinh: cot thang theo bac, vach chia va gach ngang
 \RequirePackage{multirow}
 \newcommand{\stchiadt}[1]{{\small\arrayrulecolor{stmuc}\setlength{\arrayrulewidth}{0.5pt}\setlength{\arraycolsep}{2pt}\renewcommand{\arraystretch}{1.4}%
   \(#1\)\arrayrulecolor{stke}}}
 % bang xet dau (TikZ): chi ke doc sau cot nhan; tai nghiem la vach manh di qua so 0
 % \stxetdau[cao hang tieu de, mm]{nghiem}{khoang}  -- hoanh do tinh bang mm, rong 100mm
+% nhan hang hai mac dinh f(x); doi cho mot bang: {\renewcommand{\stnhanxd}{y'}\stxetdau{...}{...}}
+\newcommand{\stnhanxd}{f(x)}
 \newcommand{\stxetdau}[3][5.2]{\par\addvspace{5pt}{\parskip0pt\nointerlineskip\noindent\hfil
   \begin{tikzpicture}[x=1mm,y=1mm,font=\small,every node/.style={inner sep=1pt}]
     \begin{scope}\clip[rounded corners=0.8mm] (0,-5.2) rectangle (100,#1);
@@ -245,7 +253,7 @@
     \draw[stch!45,line width=0.4pt] (11,0)--(11,-5.2);
     \draw[stch!45,line width=0.4pt,rounded corners=0.8mm] (0,-5.2) rectangle (100,#1);
     \node[white,font=\stsans\small] at (5.5,.5*#1) {\(x\)};
-    \node[stch,font=\stsans\small] at (5.5,-2.6) {\(f(x)\)};
+    \node[stch,font=\stsans\small] at (5.5,-2.6) {\(\stnhanxd\)};
     \node[white,anchor=west] at (12.5,.5*#1) {\(-\infty\)};
     \node[white,anchor=east] at (98.5,.5*#1) {\(+\infty\)};
     \foreach \stx/\stl in {#2} {
