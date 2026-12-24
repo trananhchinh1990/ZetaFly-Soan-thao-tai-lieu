@@ -1,11 +1,11 @@
-% SO TAY CONG THUC -- file mau. Bien dich: xelatex -no-shell-escape main_mau.tex (3 lan)
+% SO TAY CONG THUC. Kiem va bien dich: python3 kiem.py <thu muc nay>
 \documentclass[10pt]{article}
 \usepackage{longtable,diagbox}
 \usepackage{sotay}   % giao dien: nap TRUOC mathdb
 \usepackage{mathdb}
 \begin{document}
 \input{bia}          % bia truoc + trang thong tin + muc luc
-%\input{tranhanh}    % trang Tra nhanh: \tra{nhan}{mau}{ten}
-\input{noidung_mau}
+%\input{tranhanh}    % trang Tra nhanh (tuy chon): tao tranhanh.tex roi bo dau %
+\input{noidung}
 \input{biasau}       % bia sau: le trang thi tu them trang ghi chu
 \end{document}

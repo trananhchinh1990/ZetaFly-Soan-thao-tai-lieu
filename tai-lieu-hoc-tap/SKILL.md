@@ -5,34 +5,40 @@ description: Soạn, gộp, sắp xếp lại hoặc đổi giao diện tài li�
 
 # Kĩ năng: soạn tài liệu học tập
 
-Dùng khi sản phẩm là chuyên đề, tài liệu theo chương hoặc theo bài, bộ bài tập, đề ôn tập. Mẫu tham chiếu: Toán 12 Chương IV, nguyên hàm và tích phân.
+Dùng cho chuyên đề, tài liệu theo chương hoặc theo bài, bộ bài tập, đề ôn tập.
 
-## Đọc trước
-1. [`QUY_TAC_NOI_DUNG_CAU_TRUC.md`](QUY_TAC_NOI_DUNG_CAU_TRUC.md): cấu trúc chương, thứ tự câu, đánh số, hai bản.
-2. [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md): thông số giao diện, lệnh, điều cấm.
-3. [`../RA_SOAT_TOAN.md`](../RA_SOAT_TOAN.md): cách rà logic toán.
-4. [`mau/parts/bai_mau.tex`](mau/parts/bai_mau.tex), [`mau/parts/de_mau.tex`](mau/parts/de_mau.tex): ví dụ viết đúng.
+## Việc → Đọc
+
+| Việc | Đọc |
+|---|---|
+| Soạn mới, thêm bài, sắp xếp lại | [`QUY_TAC_NOI_DUNG_CAU_TRUC.md`](QUY_TAC_NOI_DUNG_CAU_TRUC.md), [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md), mẫu [`bai_mau.tex`](mau/parts/bai_mau.tex) |
+| Chỉ soạn đề ôn tập | [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md), mẫu [`de_mau.tex`](mau/parts/de_mau.tex) |
+| Sửa vài câu trong tài liệu có sẵn | Không cần đọc thêm; viết theo đúng kiểu câu bên cạnh |
+| Rà toán | [`../RA_SOAT_TOAN.md`](../RA_SOAT_TOAN.md) |
+| Đổi giao diện (khi được giao) | [`THAM_KHAO_GIAO_DIEN.md`](THAM_KHAO_GIAO_DIEN.md) |
+| Đưa gói MathDB (của Mathtools) vào tài liệu | Mục "Nhập gói MathDB" bên dưới |
 
 ## Làm
-1. Chép `mau/` thành thư mục mới. Không sửa `zetafly.cls`.
-2. Khai báo bìa trong `parts/bia.tex`, dòng đầu trang trong `main.tex` và `main_hocsinh.tex`.
-3. Viết nội dung vào `parts/`, chỉ dùng lệnh ngữ nghĩa có trong mẫu.
-4. Kiểm và biên dịch:
+1. `cp -r tai-lieu-hoc-tap/mau <dự án>`. Không sửa `zetafly.cls`.
+2. Khai báo bìa trong `parts/bia.tex`; dòng đầu trang trong `main.tex` và `main_hocsinh.tex`. Thêm tệp mới trong `parts/` thì thêm `\input` vào **cả hai** tệp main.
+3. Viết nội dung vào `parts/`, mỗi lượt một dạng. Kiểm nhanh sau mỗi lượt: `python3 kiem.py <dự án> --nhanh`.
+4. Kiểm đủ, biên dịch cả hai bản: `python3 kiem.py <dự án>`. Phải 0 LOI.
+5. Giải lại độc lập mọi câu mới hoặc câu có sửa; rà toán.
+6. Nhìn trang, rồi giao: PDF giáo viên, PDF học sinh, gói nguồn. Tên tệp có số phiên bản.
+
+`parts/dapan.tex` (phụ lục đáp án bản học sinh) do `kiem.py` tự sinh từ `\True` và `\shortans`. Không viết, không sửa tay.
+
+## Nhập gói MathDB
 ```bash
-python3 cong-cu/lint_giaodien_v2.2.py <thư mục dự án>    # phải 0 vi phạm
-xelatex main.tex          # 3 lần
-xelatex main_hocsinh.tex  # 3 lần
+python3 tai-lieu-hoc-tap/cong-cu/nhap_mathdb.py <gói MathDB> <dự án> --ten bai1
 ```
-5. Làm đủ mục 8 của quy tắc nội dung rồi mới giao.
+- Đổi câu hỏi sang `\choice`, `\choiceTF`, `\shortans`, `\loigiai`; chép hình; tự thêm `\input` vào hai tệp main; giữ mã câu. Không gõ lại câu bằng tay.
+- Gói có "Dạng 1, 2…" thành bài theo dạng; gói có PHẦN I, II, III thành đề ôn tập.
+- Công cụ tự so công thức và chữ với gói gốc. **LOI** là có câu mất nội dung hoặc thiếu đáp án, phải sửa. **XEM** gồm cả lỗi nguồn mà Mathtools còn để ngỏ: hỏi người dùng, không tự quyết.
+- Sau đó mới sắp dạng, chọn ví dụ mẫu, thêm lý thuyết theo quy tắc nội dung.
 
-## Lệnh thêm của `zf_giaitich.sty`
-
-| Lệnh | Việc |
-|---|---|
-| `\mddang{Dạng 1. Tên}{DẠNG 1. TÊN}` | Tên dạng, có trong mục lục |
-| `\begin{mdkhungpp}{Phương pháp} … \end{mdkhungpp}` | Khung phương pháp, đọc thêm |
-| `\loigiaivd{…}` | Lời giải ví dụ mẫu, hiện ở cả hai bản |
-| `\mdthe{Mức độ 2}`, `\mdmucgv{…}` | Chỉ in ở bản giáo viên |
-| `\mdmuclucdang` | Mục lục đến tên dạng |
-
-`cong-cu/chuyen-tai-lieu-cu/`: năm script chuyển tài liệu kiểu cũ sang lớp `zetafly`. Chúng viết cho cấu trúc tệp của Toán 12 Chương III, nên với tài liệu khác phải đọc và chỉnh trước khi chạy.
+## Tự kiểm
+- Mỗi `\choice` có đúng 4 phương án và **đúng 1** `\True`; `\choiceTF` đủ 4 ý.
+- Đáp án trong `\loigiai` khớp `\True`, `\shortans`.
+- Mã câu trong `\begin{ex}{mã}` không trùng; số câu liên tục trong một dạng.
+- Mọi `{` có `}`; không có lệnh nằm ngoài bảng lệnh.

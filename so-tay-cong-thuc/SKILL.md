@@ -5,24 +5,29 @@ description: Soạn hoặc chỉnh sửa sổ tay công thức môn Toán bằng
 
 # Kĩ năng: soạn sổ tay công thức
 
-Dùng khi sản phẩm là sổ tay tra cứu công thức, định lí, bảng giá trị; không có bài tập. Mẫu tham chiếu: Sổ tay công thức Toán 10, 11, 12.
+Dùng cho sổ tay tra cứu công thức, định lí, bảng giá trị; không có bài tập. Đề thi, chuyên đề, bài tập dùng kĩ năng `tai-lieu-hoc-tap`.
 
-## Đọc trước
-1. [`QUY_TAC_SO_TAY_CONG_THUC.md`](QUY_TAC_SO_TAY_CONG_THUC.md): nội dung, giao diện, dòng lệnh, quy trình, phương án đã bỏ.
-2. [`../RA_SOAT_TOAN.md`](../RA_SOAT_TOAN.md): cách rà logic toán.
-3. [`mau/noidung_mau.tex`](mau/noidung_mau.tex): ví dụ viết đúng cho từng thành phần.
+## Việc → Đọc
+
+| Việc | Đọc |
+|---|---|
+| Soạn mới, thêm mục | [`QUY_TAC_SO_TAY_CONG_THUC.md`](QUY_TAC_SO_TAY_CONG_THUC.md), mẫu [`mau/noidung.tex`](mau/noidung.tex) |
+| Sửa vài chỗ trong sổ có sẵn | Không cần đọc thêm; viết theo đúng kiểu mục bên cạnh |
+| Rà toán | [`../RA_SOAT_TOAN.md`](../RA_SOAT_TOAN.md) |
+| Đổi giao diện, làm bìa, sửa lỗi dàn trang, đề xuất thiết kế | [`THAM_KHAO.md`](THAM_KHAO.md) |
 
 ## Làm
-1. Chép `mau/` thành thư mục mới, đổi `main_mau.tex` thành `main.tex`, `noidung_mau.tex` thành `noidung.tex` và sửa `\input` tương ứng.
-2. Điền tên sách, người biên soạn, liên hệ trong `thongtin.tex`; sửa `bia.tex`, `biasau.tex` theo lớp và chủ đề.
-3. Viết nội dung vào `noidung.tex`. Đổi giao diện chỉ trong `sotay.sty`.
-4. Biên dịch và kiểm:
-```bash
-xelatex -no-shell-escape main.tex            # 3 lần
-python3 cong-cu/kiem_sotay.py <thư mục dự án>  # phải 0 lỗi
-```
-5. Rà toán theo `RA_SOAT_TOAN.md`, gửi báo cáo cho người dùng duyệt.
-6. Bản in gấp đôi: `xelatex ghichu_trang.tex`, rồi `xelatex booklet.tex`.
-7. Giao đủ: PDF A5, PDF A4 in gấp đôi, gói nguồn.
+1. `cp -r so-tay-cong-thuc/mau <dự án>`. Không đổi tên tệp.
+2. Điền `thongtin.tex`; sửa tên lớp, tên chủ đề, hình trong `bia.tex`, `biasau.tex`.
+3. Thay nội dung mẫu trong `noidung.tex`, mỗi lượt một mục. Kiểm nhanh: `python3 kiem.py <dự án> --nhanh`.
+4. Kiểm đủ, tự biên dịch 3 lần: `python3 kiem.py <dự án>`. Phải 0 LOI; dòng XEM là chỗ cần nhìn lại.
+5. Rà toán, gửi báo cáo cho người dùng duyệt.
+6. Bản in gấp đôi, trong thư mục dự án: `xelatex ghichu_trang.tex`, rồi `xelatex booklet.tex`.
+7. Giao đủ 3 tệp: PDF A5, PDF A4 in gấp đôi, gói nguồn `.zip`.
 
-File mẫu ngắn nên công cụ báo vài dòng XEM (chân trang trống ở trang cuối nội dung). Dòng XEM là chỗ cần nhìn lại, không phải lỗi.
+## Tự kiểm
+- Nhãn đi liền nội dung; không có câu dẫn cụt; không gạch ngang đầu dòng.
+- Phân số trong dòng chữ viết a/b; phép nhân `\cdot` hoặc viết liền.
+- Bảng dữ liệu dùng `stthe`, bảng xét dấu dùng `\stxetdau`.
+- Mỗi mệnh đề đủ điều kiện (mẫu khác 0, thứ tự nghiệm, biến thuộc tập nào).
+- Mọi `{` có `}`; không có lệnh nằm ngoài bảng lệnh và tệp mẫu.

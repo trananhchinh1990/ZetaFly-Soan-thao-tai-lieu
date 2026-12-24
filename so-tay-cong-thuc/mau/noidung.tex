@@ -59,7 +59,13 @@ Công thức thường, không nền:
 
 \yn{a)}{Ý có nhãn a), 1), TH1:, B1:.}
 
+\caphai{Hai ý ngắn}{đặt cạnh nhau.}
+
 \nhanl{Cách 1:} Nhãn chạy liền với nội dung.
+
+\begin{thect}{Nhóm công thức có tên}
+\begin{ct}\(\sin^{2}\alpha+\cos^{2}\alpha=1\)\end{ct}
+\end{thect}
 
 \muc{2}{Mục lớn: hình và bảng}
 
@@ -70,23 +76,29 @@ Công thức thường, không nền:
 \draw[mdb canh](0,0)--(1.2,-0.8)--(3,0)--(1.5,2.2)--cycle (1.2,-0.8)--(1.5,2.2);
 \draw[mdb phu](0,0)--(3,0) (1.5,2.2)--(1.5,-0.2);\end{tikzpicture}}
 
-\tieumuc{2.2}{Bảng khảo sát}
+\tieumuc{2.2}{Bảng so sánh: cột trái là nhãn}
 
-\begin{bangkhaosat}{\(a>1\)}{\(0<a<1\)}
-\tenhang{Tập xác định} & \(\mathbb{R}\) & \(\mathbb{R}\)\\\hline
-\tenhang{Sự biến thiên} & Đồng biến trên \(\mathbb{R}\) & Nghịch biến trên \(\mathbb{R}\)\\\hline
-\ghichubang{Đồ thị luôn đi qua các điểm \((0;1)\) và \((1;a)\).}
-\end{bangkhaosat}
+\begin{stthe}[2.2mm]{116.00mm}{%
+\stR{\stO{30.00mm}{h}{c}{s}{Tính chất}\stO{43.00mm}{h}{c}{s}{\(a>1\)}\stO{43.00mm}{h}{c}{s}{\(0<a<1\)}}}
+\stR{\stO{30.00mm}{l}{l}{s}{Tập xác định}\stO{43.00mm}{n}{c}{s}{\(\mathbb{R}\)}\stO{43.00mm}{n}{c}{s}{\(\mathbb{R}\)}}
+\stK
+\stR{\stO{30.00mm}{l}{l}{s}{Sự biến thiên}\stO{43.00mm}{n}{c}{s}{Đồng biến trên \(\mathbb{R}\)}\stO{43.00mm}{n}{c}{s}{Nghịch biến trên \(\mathbb{R}\)}}
+\stK
+\stR{\stO{116.00mm}{n}{c}{s}{Đồ thị luôn đi qua các điểm \((0;1)\) và \((1;a)\).}}
+\end{stthe}
 
 \tieumuc{2.3}{Bảng công thức có phân số}
 
-\begin{bang}{|M{0.44\linewidth}|M{0.44\linewidth}|}\hline
-\dau Hàm số theo \(x\) & Hàm hợp \(u=u(x)\)\\\hline
-\hangcao{\hcthuong}\((x^{n})'=n\cdot x^{n-1}\) & \hangcao{\hcthuong}\((u^{n})'=n\cdot u^{n-1}\cdot u'\)\\\hline
-\hangcao{\hcphanso}\((\ln x)'=\frac{1}{x}\) & \hangcao{\hcphanso}\((\ln u)'=\frac{u'}{u}\)\\\hline
-\end{bang}
+\begin{stthe}[2.2mm]{116.00mm}{%
+\stR{\stO{58.00mm}{h}{c}{s}{Hàm số theo \(x\)}\stO{58.00mm}{h}{c}{s}{Hàm hợp \(u=u(x)\)}}}
+\stR{\stO{58.00mm}{n}{c}{s}{\((x^{n})'=n\cdot x^{n-1}\)}\stO{58.00mm}{n}{c}{s}{\((u^{n})'=n\cdot u^{n-1}\cdot u'\)}}
+\stK
+\stR{\stO{58.00mm}{n}{c}{s}{\((\ln x)'=\frac{1}{x}\)}\stO{58.00mm}{n}{c}{s}{\((\ln u)'=\frac{u'}{u}\)}}
+\end{stthe}
 
-\tieumuc{2.4}{Bảng thẻ bo góc (kiểu mặc định cho bảng dữ liệu)}
+\tieumuc{2.4}{Bảng điều kiện}
+
+% stthe[đệm ngang]{tổng rộng các cột}{hàng tiêu đề}; \stO{rộng}{h tiêu đề | l nhãn | n thường}{c giữa | l trái}{s}{nội dung}; \stK kẻ ngang giữa hai hàng
 
 \begin{stthe}[3mm]{100.00mm}{%
 \stR{\stO{44.00mm}{h}{c}{s}{Vị trí nghiệm}\stO{56.00mm}{h}{c}{s}{Điều kiện}}}
@@ -97,15 +109,15 @@ Công thức thường, không nền:
 
 \tieumuc{2.5}{Bảng xét dấu: TikZ, không dùng bảng thường}
 
+% \stxetdau{hoành độ mm/nghiệm,...}{hoành độ mm/dấu trong khoảng,...}; bảng rộng 100 mm, cột nhãn 11 mm
+
 \stxetdau{40/{\(x_{1}\)},71/{\(x_{2}\)}}{25.5/{cùng dấu \(a\)},55.5/{trái dấu \(a\)},86/{cùng dấu \(a\)}}
 
-\par\Needspace{4\baselineskip}
-Nghiệm là phân số thì tăng chiều cao hàng tiêu đề:
+\nhanl{Nghiệm là phân số:} tăng chiều cao hàng tiêu đề lên 7,8 mm.
 
 \stxetdau[7.8]{55.5/{$-\frac{b}{a}$}}{33/{trái dấu với \(a\)},78/{cùng dấu với \(a\)}}
 
-\par\Needspace{4\baselineskip}
-Đổi nhãn hàng hai:
+\nhanl{Đổi nhãn hàng hai:} dùng cho bảng xét dấu đạo hàm.
 
 {\renewcommand{\stnhanxd}{y'}\stxetdau{55.5/{\(x_{0}\)}}{33/{\(+\)},78/{\(-\)}}}
 
@@ -126,6 +138,8 @@ Nghiệm là phân số thì tăng chiều cao hàng tiêu đề:
 \hangcot{(a+b)^{2}=a^{2}+2ab+b^{2}}{(a-b)^{2}=a^{2}-2ab+b^{2}}
 \stcach{thap}
 \hangcot{a^{2}-b^{2}=(a-b)(a+b)}{a^{3}+b^{3}=(a+b)\left(a^{2}-ab+b^{2}\right)}
+\stcach{thap}
+\hangba{\sin 0=0}{\cos 0=1}{\tan 0=0}
 
 \begin{ct}
 \stchiadt{\begin{array}{c@{\;}rrr@{\;}ll}

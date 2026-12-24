@@ -1,9 +1,9 @@
 % zf_giaitich.sty -- phan bo sung cho lop zetafly v2.2 (khong doi token nao cua lop). Nap sau \documentclass{zetafly}.
 % Dung cho tai lieu chia theo dang: tich phan, khung phuong phap, vi du mau, muc luc den ten dang.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{zf_giaitich}[2026/12/22 bo sung cho zetafly]
+\ProvidesPackage{zf_giaitich}[2026/12/25 bo sung cho zetafly]
 \usetikzlibrary{calc,patterns,patterns.meta,positioning}
-\RequirePackage{needspace,bm}
+\RequirePackage{needspace,bm,hang_hinh}
 % ----- Cong thuc: phan so / tich phan co day du, can tren - duoi dau tich phan (nhu SGK) -----
 \AtBeginDocument{\everymath\expandafter{\the\everymath\displaystyle}%
   \let\mdb@int\int \renewcommand{\int}{\mdb@int\limits}%
@@ -41,6 +41,9 @@
 \newcommand{\mdmuclucdang}{\clearpage{\setlength{\parskip}{0pt}\setcounter{tocdepth}{3}%
   {\centering\large\bfseries MỤC LỤC\par}\vspace{6pt}\@starttoc{toc}}\clearpage}
 % ----- Kieu hinh dung chung (mathdb) -----
+% \mdbv{u}: vecto trong nhan hinh do Mathtools ve (mot chu: mui ten ngan; tu hai chu: mui ten dai)
+\providecommand{\mdbv}[1]{\mdbv@a#1\mdbv@end}
+\def\mdbv@a#1#2\mdbv@end{\ifx\relax#2\relax{\mathaccent"017E{#1}}\else\overrightarrow{#1#2}\fi}
 \tikzset{
   mdb/.style={line cap=round,line join=round,font=\small,inner sep=1.6pt},
   mdb truc/.style={line width=0.5pt,-{Stealth[length=2.2mm,width=1.6mm]}},

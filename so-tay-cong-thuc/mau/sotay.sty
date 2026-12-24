@@ -1,6 +1,6 @@
 % sotay.sty -- giao dien SO TAY CONG THUC (kho A5), dung chung cho moi lop. Doi giao dien: chi sua token o dau tep.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{sotay}[2026/12/24 So tay cong thuc v4.1]
+\ProvidesPackage{sotay}[2026/12/25 So tay cong thuc v4.2]
 \RequirePackage{amsmath}\RequirePackage{mathptmx}\RequirePackage[no-math]{fontspec}\RequirePackage{amssymb,mathtools,mathrsfs,graphicx,xcolor,array,tabularx,colortbl,multicol,enumitem,etoolbox,needspace}
 \RequirePackage{multirow}
 \RequirePackage[export]{adjustbox}
@@ -106,7 +106,7 @@
 \InputIfFileExists{tile_anh.tex}{}{}
 \newcommand{\stanh}[2][]{\ifcsname sttl@#2\endcsname\edef\st@tl{\csname sttl@#2\endcsname}\else\edef\st@tl{\sttile}\fi\includegraphics[scale=\st@tl,max width=\linewidth,#1]{#2}}
 \newcommand{\hinh}[2]{\par{\centering\ifstrempty{#1}{\stanh{#2}}{\includegraphics[width=#1]{#2}}\par}}
-\newcommand{\hanghinh}[1]{\par\vspace{1pt}{\centering\adjustbox{max width=\linewidth}{#1}\par}\vspace{1pt}}
+\RequirePackage{hang_hinh}% \hanghinh, \hc
 \newcommand{\sttrai}{0.58}
 \newcommand{\stphai}{0.40}
 \newcommand{\trphai}[3][\sttrai]{\noindent\begin{minipage}[c]{#1\linewidth}\setlength{\parskip}{3pt}#2\end{minipage}\hfill

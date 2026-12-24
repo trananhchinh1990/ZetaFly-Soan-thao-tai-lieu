@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Kiem so tay cong thuc. Dung: python3 -I kiem_sotay.py <thu muc nguon> [main] [noidung.tex]
-Doc ma nguon, main.log, main.pdf (da bien dich 3 lan). LOI = phai sua; XEM = nhin lai bang mat."""
+"""Kiem so tay cong thuc. Dung: python3 -I kiem_sotay.py <thu muc nguon> [main] [noidung.tex] [--nhanh]
+Thuong goi qua kiem.py (tu bien dich truoc). --nhanh: chi kiem ma nguon. Doc ma nguon, main.log, main.pdf (da bien dich 3 lan). LOI = phai sua; XEM = nhin lai bang mat."""
 import re,sys,subprocess,pathlib
-D=pathlib.Path(sys.argv[1]); J=sys.argv[2] if len(sys.argv)>2 else 'main'; N=sys.argv[3] if len(sys.argv)>3 else 'noidung.tex'
+sys.stdout.reconfigure(encoding='utf-8',errors='replace')  # Windows
+NH='--nhanh' in sys.argv; A=[a for a in sys.argv[1:] if a!='--nhanh']
+D=pathlib.Path(A[0]); J=A[1] if len(A)>1 else 'main'; N=A[2] if len(A)>2 else 'noidung.tex'
 loi=xem=0
 def bao(muc,ten,cho):
     global loi,xem
@@ -10,6 +12,7 @@ def bao(muc,ten,cho):
     if muc=='LOI': loi+=len(cho)
     else: xem+=len(cho)
     print(f'{muc}  {ten}: {len(cho)}  {cho[:8]}')
+if not (D/N).is_file(): print(f'LOI  khong co {D/N}: noi dung so tay phai nam trong tep nay'); sys.exit(1)
 s=(D/N).read_text(encoding='utf-8')
 def tim(p): return [s.count('\n',0,m.start())+1 for m in re.finditer(p,s,re.M)]
 QT=[('LOI','ep ngat trang (chi \\clearpage dau tep)',r'\\(newpage|pagebreak)\b'),
@@ -35,12 +38,19 @@ for m in re.finditer(r'\\begin\{(tabularx?|longtable|bang|bangdong|bangdai|array
         o=[_tran(c) for c in re.split(r'(?<!\\)&|\\stO\{[^}]*\}\{\w\}\{\w\}\{\w?\}',h)]
         if any(c in ('-\\infty','−∞') for c in o) and any(c in ('+\\infty','+∞') for c in o): xd.append(s.count('\n',0,m.start())+1); break
 bao('LOI','bang xet dau ke bang bang thuong (dung \\stxetdau: ke doc bien -vo cuc va nghiem thanh cac o, sai logic)',xd)
+# bia, trang thong tin: con cho trong chua dien, ten lop khong khop
+B={t:(D/t).read_text(encoding='utf-8') for t in ('bia.tex','biasau.tex','thongtin.tex') if (D/t).exists()}
+bao('XEM','thong tin chua dien',[f'{t}: {x}' for t,x in ((t,x) for t,v in B.items() for x in re.findall(r'\[(?:Người biên soạn \d|số điện thoại|email)\]',v))])
+lop={t:sorted(set(re.findall(r'TOÁN\s+(\d+)',v.upper()))) for t,v in B.items()}
+if len({x for v in lop.values() for x in v})>1: bao('LOI','ten lop khac nhau giua cac trang bia',[f'{t}: {v}' for t,v in lop.items()])
 lg=D/(J+'.log')
+if not NH and not (lg.exists() and (D/(J+'.pdf')).exists()): bao('LOI','chua bien dich, nen chua kiem trang (chay kiem.py)',[J])
+if NH: lg=D/'khong-co'
 if lg.exists():
     L=lg.read_text(errors='replace')
-    for t,p in (('loi bien dich',r'^!.*'),('tran le',r'^Overfull.*'),('thieu ki tu',r'^Missing character.*')): bao('LOI',t,re.findall(p,L,re.M))
+    for t,p in (('loi bien dich',r'^(?:!|\S+\.\w+:\d+:) .*'),('tran le',r'^Overfull.*'),('thieu ki tu',r'^Missing character.*')): bao('LOI',t,re.findall(p,L,re.M))
 pdf=D/(J+'.pdf')
-if pdf.exists():
+if pdf.exists() and not NH:
     R=lambda *a: subprocess.run(a,capture_output=True,text=True).stdout
     n=int(re.search(r'Pages:\s+(\d+)',R('pdfinfo',str(pdf)))[1]); print('So trang:',n)
     if n%2: bao('LOI','so trang le: them trang ghi chu truoc bia sau (biasau.tex tu them)',[n])

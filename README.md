@@ -14,7 +14,25 @@ Kho kĩ năng soạn tài liệu Toán bằng LaTeX: quy tắc, mẫu và công 
 | Sản phẩm | Bản giáo viên, bản học sinh | PDF A5, bản in A4 gấp đôi |
 | Tài liệu gốc | Toán 12, nguyên hàm và tích phân | Sổ tay Toán 10, 11, 12 |
 
-Mỗi thư mục gồm: `SKILL.md` (bắt đầu từ đây), các tệp `QUY_TAC_*.md`, `mau/` (biên dịch được ngay), `cong-cu/`. Dùng chung: [`RA_SOAT_TOAN.md`](RA_SOAT_TOAN.md), cách rà logic toán.
+Mỗi thư mục gồm: `SKILL.md` (bắt đầu từ đây), `QUY_TAC_*.md` (cần khi soạn), `THAM_KHAO*.md` (chỉ khi đổi giao diện), `mau/` (biên dịch được ngay), `cong-cu/`. Dùng chung: [`RA_SOAT_TOAN.md`](RA_SOAT_TOAN.md), cách rà logic toán.
+
+## Dùng cùng ZetaFlyer-Mathtools
+
+[Mathtools](https://github.com/trananhchinh1990/ZetaFlyer-Mathtools) chuyển Word, PDF, ảnh thành LaTeX sạch (gói MathDB), vẽ lại hình, tính và thử toán. Repo này lo chuẩn đầu ra. Nối hai bên:
+
+```bash
+python3 tai-lieu-hoc-tap/cong-cu/nhap_mathdb.py <gói MathDB> <dự án> --ten bai1
+```
+
+## Kiểm một dự án
+
+```bash
+python3 kiem.py <thư mục dự án>           # kiểm mã nguồn, biên dịch 3 lần, tóm tắt lỗi
+python3 kiem.py <thư mục dự án> --nhanh   # chỉ kiểm mã nguồn
+python3 kiem.py --repo                    # sau khi sửa repo: tệp dùng chung, liên kết, hai mẫu
+```
+
+Lệnh tự nhận ra loại tài liệu. **LOI** là phải sửa, **XEM** là cần nhìn lại. Với tài liệu học tập, lệnh còn đối chiếu `\True` với lời giải, tự sinh phụ lục đáp án và dò lộ đáp án ở bản học sinh. Máy báo đạt không thay cho việc giải lại và nhìn trang.
 
 ## Dùng với AI
 
@@ -22,7 +40,7 @@ Mỗi thư mục gồm: `SKILL.md` (bắt đầu từ đây), các tệp `QUY_TA
 
 > Đọc AGENTS.md và làm theo.
 
-**AI chỉ chat, không đọc được repo:** gộp một kĩ năng thành một tệp rồi tải lên hoặc dán vào.
+**AI chỉ chat, không đọc được repo** (ChatGPT, DeepSeek, Gemini trên web…): gộp một kĩ năng thành một tệp rồi tải lên hoặc dán vào.
 
 ```bash
 python3 gop_ngu_canh.py so-tay-cong-thuc     # tạo ngu_canh_so-tay-cong-thuc.md
@@ -31,16 +49,22 @@ python3 gop_ngu_canh.py tai-lieu-hoc-tap
 
 Tệp gộp không chứa `.cls`, `.sty`: AI chỉ cần viết nội dung, còn biên dịch thì dùng tệp trong `mau/`.
 
-**Đưa vào nơi quản lí kĩ năng:** `SKILL.md` là Markdown thường, có `name` và `description` ở đầu. Nén cả thư mục kĩ năng rồi tải lên nếu công cụ hỗ trợ.
+**Đưa vào nơi quản lí kĩ năng:** đóng gói bằng lệnh dưới đây rồi tải tệp `.zip` lên. Không nén tay một thư mục: sẽ thiếu luật chung, `RA_SOAT_TOAN.md` và `kiem.py`.
+
+```bash
+python3 gop_ngu_canh.py so-tay-cong-thuc --zip   # tạo ki_nang_so-tay-cong-thuc.zip
+```
+
+**Đỡ tốn token:** mỗi cuộc trò chuyện chỉ giao một dạng hoặc một mục; xong thì mở cuộc mới, gửi lại tệp gộp và phần vừa làm.
 
 ## Cần cài
 - TeX Live 2022 trở lên, có XeLaTeX.
 - Phông: Times New Roman hoặc Liberation Serif; Fira Sans (cho sổ tay).
-- Python 3.8 trở lên; `poppler-utils` (`pdfinfo`, `pdftotext`) cho công cụ kiểm sổ tay.
+- Python 3.8 trở lên; `poppler-utils` (`pdfinfo`, `pdftotext`) cho công cụ kiểm.
 
 ## Thêm một dạng tài liệu mới
 1. Tạo thư mục mới có `SKILL.md`, `QUY_TAC_*.md`, `mau/`, `cong-cu/`.
-2. Thêm một dòng vào bảng trong `AGENTS.md` và `README.md`, một mục vào `gop_ngu_canh.py`.
+2. Thêm một dòng vào bảng trong `AGENTS.md` và `README.md`, một mục vào `gop_ngu_canh.py`, một nhánh nhận dạng vào `kiem.py`.
 3. Chỉ ghi quy tắc đã được duyệt qua tài liệu thật; ghi cả phương án đã thử và bỏ.
 
 ## Giấy phép

@@ -17,7 +17,7 @@ Rút ra từ lần rà *Sổ tay công thức Toán 10* và *Toán 12* (12/2026)
 
 ## 2. Thử số
 - Mệnh đề ⇔, ⇒ và công thức: thử nhiều bộ số, **luôn có giá trị đặc biệt** (0, bằng nhau, đối nhau, cùng phương, trung điểm). Chỉ thử số ngẫu nhiên thì không bao giờ gặp các trường hợp biên ở mục 1.
-- Công cụ: `kiem_menh_de.py` trong repo [ZetaFlyer-Mathtools](https://github.com/trananhchinh1990/ZetaFlyer-Mathtools), mẫu `mau/menh_de_example.yaml`. Chép đúng câu trong tài liệu, không tự thêm giả thiết. Công thức Oxyz khai bằng `vec3`, `diem3`, tích có hướng `tch(u,v)`.
+- Công cụ: `kiem_menh_de.py` trong repo [ZetaFlyer-Mathtools](https://github.com/trananhchinh1990/ZetaFlyer-Mathtools), mẫu `mau/menh_de_example.yaml`. Chép đúng câu trong tài liệu, không tự thêm giả thiết. Công thức Oxyz khai bằng `vec3`, `diem3`, tích có hướng `tch(u,v)`. Không có công cụ này thì thử bằng vài dòng Python, hoặc tính tay với ít nhất một bộ số đặc biệt; ghi rõ đã thử bộ nào.
 - Máy báo sai thì tính tay lại phản ví dụ rồi mới kết luận. Máy không thấy lỗi thì chỉ là "chưa gặp phản ví dụ", không phải đã chứng minh.
 
 ## 3. Báo cáo và sửa

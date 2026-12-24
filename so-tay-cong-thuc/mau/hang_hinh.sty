@@ -1,0 +1,20 @@
+% hang_hinh.sty -- dat nhieu hinh tren mot hang. HAI BAN GIONG NHAU: tai-lieu-hoc-tap/mau va so-tay-cong-thuc/mau (kiem.py --repo so hai ban)
+% \hanghinh{\stanh{A}\hspace{4mm}\stanh{B}}                 : hang anh, tu co cho vua dong
+% \hanghinh{\hc{hinh}{chu thich}\hspace{8mm}\hc{hinh}{...}} : hinh ngang nhau theo MOC, chu thich cung mot dong
+% Moc cua hinh = baseline cua tikzpicture. \begin{hv}[ti le][moc y] cua hinh_tai_lieu.sty (Mathtools) dat san moc.
+\ProvidesPackage{hang_hinh}[2026/12/25 v1.0]
+\RequirePackage[export]{adjustbox}
+\newdimen\hcsau \newif\ifhchang \newif\ifhcdo \newif\ifhcco \newsavebox{\hchinh}\newsavebox{\hcdong}
+\newcommand{\hc}[2]{\global\hccotrue\ifhchang
+  \sbox{\hchinh}{#1}%
+  \ifhcdo \ifdim\dp\hchinh>\hcsau \global\hcsau=\dp\hchinh\fi \usebox{\hchinh}%
+  \else \dp\hchinh=\hcsau \begin{tabular}[t]{@{}c@{}}\usebox{\hchinh}\\[1pt]{\footnotesize #2}\end{tabular}\fi
+  \else\begin{tabular}[b]{@{}c@{}}#1\\[1pt]{\footnotesize #2}\end{tabular}\fi}
+% do: tim do sau lon nhat cua cac hinh trong hang; sau do xep lai voi cung do sau
+\newcommand{\hangcan}[1]{\begingroup\hchangtrue
+  \global\hcsau=0pt \hcdotrue\sbox{\hcdong}{#1}\hcdofalse\sbox{\hcdong}{#1}%
+  \raisebox{\dimexpr\dp\hcdong-3pt\relax}{\usebox{\hcdong}}\endgroup}
+\newcommand{\hanghinh}[1]{\par\begingroup\global\hccofalse\hchangtrue\hcdotrue\sbox{\hcdong}{#1}\endgroup
+  \ifhcco\vspace{3pt}{\centering\adjustbox{max width=\linewidth}{\hangcan{#1}}\par}\vspace{3pt}%
+  \else\vspace{1pt}{\centering\adjustbox{max width=\linewidth}{#1}\par}\vspace{1pt}\fi}
+\endinput

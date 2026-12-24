@@ -1,17 +1,15 @@
-# Quy tắc nội dung và cấu trúc: tài liệu học tập (v1.0)
+# Quy tắc nội dung và cấu trúc: tài liệu học tập (v1.1)
 
-Rút ra từ tài liệu *Toán 12 – Chương IV. Nguyên hàm và tích phân* (v1 → v18, tháng 12/2026). Phần giao diện và lệnh nằm ở [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md).
-
-**Từ dùng.** "Người dùng" là giáo viên giao việc. "AI" là bất kì công cụ AI nào đang soạn. Dòng có dấu **(TT)** là kinh nghiệm kĩ thuật, có thể bỏ.
+Rút ra từ tài liệu *Toán 12 – Chương IV. Nguyên hàm và tích phân* (v1 → v18, tháng 12/2026). Lệnh nằm ở [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md).
 
 ## 1. Nguyên tắc với nội dung gốc
 
-1. Giữ nguyên bài tập gốc. Chỉ sửa khi có lỗi toán, và ghi lại: vị trí, sai gì, sửa thành gì.
-2. Không chắc thì giữ bản gốc và ghi cảnh báo. Không đoán.
-3. Chỉ thêm bài mới khi được yêu cầu. Bài mới ưu tiên đáp số đẹp.
-4. Muốn xóa hoặc rút bớt câu: lập danh sách kèm lí do từng câu, chờ người dùng duyệt rồi mới xóa.
-5. Giải lại độc lập để kiểm đáp án của mọi câu mới hoặc câu có sửa.
-6. Chỉ lấy tài liệu của người khác khi người dùng cho phép, và ghi nguồn.
+Ngoài luật chung (giữ bản gốc, không đoán):
+
+1. Chỉ thêm bài mới khi được yêu cầu. Bài mới ưu tiên đáp số đẹp: số nguyên hoặc phân số gọn.
+2. Muốn xóa hoặc rút bớt câu: lập danh sách kèm lí do từng câu, chờ người dùng duyệt rồi mới xóa.
+3. Giải lại độc lập để kiểm đáp án của mọi câu mới hoặc câu có sửa.
+4. Chỉ lấy tài liệu của người khác khi người dùng cho phép, và ghi nguồn.
 
 ## 2. Cấu trúc một chương
 
@@ -64,7 +62,7 @@ Hai bản dùng **chung một nguồn** `parts/`, chỉ khác tùy chọn lớp 
 
 Bản học sinh phải đơn giản, tường minh: bỏ mọi ghi chú không giúp học sinh học. Chữ **Lời giải** in đậm, căn giữa.
 
-**Kiểm lộ đáp án** trước khi phát: không còn gạch chân ở phương án đúng, không còn dòng "Đáp án:" trong thân bài.
+Phụ lục đáp án bản học sinh và việc dò lộ đáp án do `kiem.py` làm.
 
 ## 6. Lượng bài
 
@@ -80,11 +78,10 @@ Bản học sinh phải đơn giản, tường minh: bỏ mọi ghi chú không 
 
 ## 8. Kiểm trước khi giao
 
-1. Lint giao diện: 0 vi phạm.
-2. Cả hai bản biên dịch 0 lỗi, không thiếu kí tự. Dòng tràn lề phải xem lại.
-3. Số câu, nhãn câu, đáp án khớp với bản trước (trừ thay đổi đã duyệt).
-4. Xem bằng mắt **mọi trang của cả hai bản**: trang trống, tiêu đề rơi cuối trang, hình tách khỏi đề. Nếu chỉ xem được một phần thì nói rõ đã xem trang nào.
-5. Tên tệp có số phiên bản. Giao: PDF giáo viên, PDF học sinh, gói nguồn.
+1. `python3 kiem.py <dự án>`: 0 LOI ở cả hai bản. Dòng XEM (tràn lề, trang trống) phải nhìn lại.
+2. Số câu, nhãn câu, đáp án khớp với bản trước (trừ thay đổi đã duyệt).
+3. Xem bằng mắt **mọi trang của cả hai bản**: trang trống, tiêu đề rơi cuối trang, hình tách khỏi đề. Nếu chỉ xem được một phần thì nói rõ đã xem trang nào.
+4. Tên tệp có số phiên bản. Giao: PDF giáo viên, PDF học sinh, gói nguồn.
 
 ## 9. Ngoại lệ đã có
 
