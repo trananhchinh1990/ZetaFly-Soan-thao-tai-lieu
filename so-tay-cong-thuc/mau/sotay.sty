@@ -1,30 +1,31 @@
-% sotay.sty -- giao dien SO TAY CONG THUC (khổ A5). Doi giao dien: chi sua bang token o dau tep.
+% sotay.sty -- giao dien SO TAY CONG THUC (kho A5), dung chung cho moi lop. Doi giao dien: chi sua token o dau tep.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{sotay}[2026/12/22 So tay cong thuc v3.1]
+\ProvidesPackage{sotay}[2026/12/24 So tay cong thuc v4.0]
 \RequirePackage{amsmath}\RequirePackage{mathptmx}\RequirePackage[no-math]{fontspec}\RequirePackage{amssymb,mathtools,mathrsfs,graphicx,xcolor,array,tabularx,colortbl,multicol,enumitem,etoolbox,needspace}
 \RequirePackage{multirow}
 \RequirePackage[export]{adjustbox}
 \RequirePackage{tikz}\usetikzlibrary{arrows.meta,calc}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{eso-pic,fancyhdr}
-% dau do trong cong thuc: font toan khong co ky tu nay -> tu doi thanh ^\circ
 {\catcode"B0=\active \gdef^^b0{^\circ}}
 \AtBeginDocument{\Umathcodenum"B0="1FFFFF }
 % ================= TOKEN =================
-\AtBeginDocument{\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000}% khong de 1 dong le dau/cuoi trang
+\newcommand{\stgoi}{Chủ đề}% chu dung o dau trang: Chủ đề / Chương
+\newcommand{\stconcho}{0.24}% trang con it hon phan nay (x \textheight) thi chu de moi sang trang
+\newcommand{\stdongmuc}{3}% so dong toi thieu di kem de muc
+\AtBeginDocument{\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000}
 \RequirePackage[a5paper,twoside,top=11mm,bottom=10mm,inner=12mm,outer=9mm,headheight=13pt,headsep=2mm,footskip=5mm]{geometry}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Liberation Serif}}
 \newfontfamily\stsans{Fira Sans}[UprightFont=*,BoldFont=* SemiBold,ItalicFont=* Italic]
 \definecolor{stmuc}{HTML}{263238}
 \definecolor{stxam}{HTML}{6B747C}
 \definecolor{stke}{HTML}{CFD6DC}
-\definecolor{stluuy}{HTML}{9A5B00}
-\definecolor{stluuynen}{HTML}{FFF5DF}
 \definecolor{stghi}{HTML}{4A545C}
-% mau 10 chuong
+% mau 11 chu de
 \definecolor{c1}{HTML}{1D5FA7}\definecolor{c2}{HTML}{0B7A75}\definecolor{c3}{HTML}{6A4C9C}
 \definecolor{c4}{HTML}{A8432A}\definecolor{c5}{HTML}{2E7D4F}\definecolor{c6}{HTML}{A03565}
 \definecolor{c7}{HTML}{3F51A3}\definecolor{c8}{HTML}{7A5C1E}\definecolor{c9}{HTML}{00708F}\definecolor{c10}{HTML}{55606B}
+\definecolor{c11}{HTML}{8C3B7A}
 \colorlet{stch}{c1}
 \newlength{\stgoc}\setlength{\stgoc}{1.6mm}
 \setlength{\parindent}{0pt}
@@ -32,7 +33,7 @@
 \setkeys{Gin}{max width=\linewidth,keepaspectratio}
 \setlength{\columnsep}{5mm}
 % ================= CHUONG =================
-% Chuong cua trang = chuong dang hieu luc o DAU trang (tai so, dau trang, so trang dung theo noi dung tren cung).
+% Chu de cua trang = chu de dang hieu luc o DAU trang (tai so, dau trang, so trang theo noi dung tren cung).
 \NewMarkClass{stch}\NewMarkClass{stmuc}\NewMarkClass{stmucf}
 \newcommand{\st@muc}[1]{\ifdim\pagegoal=\maxdimen\InsertMark{stmucf}{T}\else\InsertMark{stmucf}{M}\fi\InsertMark{stmuc}{#1}}
 \newcommand{\stpgmuc}{\edef\st@x{\FirstMark{stmucf}}\def\st@T{T}\ifx\st@x\st@T\FirstMark{stmuc}\else\TopMark{stmuc}\fi}
@@ -44,7 +45,7 @@
 \newcounter{stchuong}
 \newcommand{\sttenngan}{}
 \newcommand{\chuong}[3][]{% [nhom]{ten ngan}{ten day du}
-  \par\Needspace{0.5\textheight}\addvspace{8pt}\stepcounter{stchuong}\ifdim\pagegoal=\maxdimen\InsertMark{stch}{\thestchuong/T}\else\InsertMark{stch}{\thestchuong/M}\fi\colorlet{stch}{c\thestchuong}\gdef\sttenngan{#2}\expandafter\gdef\csname sttn\thestchuong\endcsname{#2}\st@muc{#2}%
+  \par\Needspace{\stconcho\textheight}\addvspace{8pt}\stepcounter{stchuong}\ifdim\pagegoal=\maxdimen\InsertMark{stch}{\thestchuong/T}\else\InsertMark{stch}{\thestchuong/M}\fi\colorlet{stch}{c\thestchuong}\gdef\sttenngan{#2}\expandafter\gdef\csname sttn\thestchuong\endcsname{#2}\st@muc{#2}%
   \phantomsection
   \addtocontents{toc}{\protect\stchmau{c\thestchuong}}%
   \addcontentsline{toc}{section}{\thestchuong\quad #3}%
@@ -53,69 +54,49 @@
     \begin{minipage}[c]{13mm}\fontsize{24}{26}\selectfont\bfseries\thestchuong\end{minipage}%
     \begin{minipage}[c]{\dimexpr\linewidth-13mm}\ifstrempty{#1}{}{{\footnotesize\MakeUppercase{#1}}\par}{\fontsize{13.5}{17}\selectfont\bfseries\raggedright #3\par}\end{minipage}
   \end{tcolorbox}}
-\tcbset{othua/.style={enhanced,colback=white,frame hidden,boxrule=0pt,arc=1.2mm,left=1mm,right=1mm,top=1mm,bottom=1mm,halign=center,valign=center}}
-% muc lon / muc nho
-\newcommand{\muc}[3][6]{% [so dong can giu]{so}{ten}
+\newcommand{\muc}[3][\stdongmuc]{% [so dong can giu]{so}{ten}
   \par\Needspace{#1\baselineskip}\addvspace{9pt}\phantomsection\st@muc{\thestchuong.#2\ \ #3}
   \addcontentsline{toc}{subsection}{\thestchuong.#2\ \ #3}%
   \begingroup\raggedright\stsans\bfseries\large\noindent\hangindent=11.5mm\hangafter=1
   \makebox[11.5mm][l]{\tikz[baseline=(n.base)]\node[fill=stch,text=white,rounded corners=1mm,inner xsep=4pt,inner ysep=2.5pt,font=\stsans\bfseries\normalsize] (n) {\thestchuong.#2};}%
   {\color{stmuc}#3}\par\endgroup
   \nobreak\vspace{4pt}}
-\newcommand{\tieumuc}[3][6]{% [so dong can giu]{so}{ten}
+\newcommand{\tieumuc}[3][\stdongmuc]{% [so dong can giu]{so}{ten}
   \par\Needspace{#1\baselineskip}\addvspace{4pt}%
   \begingroup\raggedright\stsans\bfseries\noindent\hangindent=11.5mm\hangafter=1
   \makebox[11.5mm][l]{\color{stch}\thestchuong.#2}{\color{stmuc}#3}\par\endgroup\nobreak\vspace{1pt}}
-\newcommand{\nhan}[1]{\par\Needspace{4\baselineskip}\addvspace{6pt}\noindent{\stsans\bfseries\color{stch}\rule[0.15ex]{1.6mm}{1.6mm}\hspace{1.8mm}#1}\par\nobreak\vspace{1mm}}
+\newcommand{\nhan}[1]{\par\Needspace{2\baselineskip}\addvspace{6pt}\noindent{\stsans\bfseries\color{stch}\rule[0.15ex]{1.6mm}{1.6mm}\hspace{1.8mm}#1}\par\nobreak\vspace{1mm}}
 \newcommand{\nhanl}[1]{\par\Needspace{2\baselineskip}\addvspace{4pt}\noindent{\stsans\bfseries\color{stmuc}#1}}
 % ================= HOP =================
-\tcbset{stcommon/.style={enhanced jigsaw,breakable,arc=\stgoc,left=2.5mm,right=2.5mm,top=1.5mm,bottom=1.5mm,before skip=3pt,after skip=3pt,parbox=false,before upper={\setlength{\parskip}{3pt}\raggedright}}}
-% MOT KIEU KHOI: chi mot vach trai; mau chuong = kien thuc, vang = luu y
-\tcbset{stvach/.style 2 args={stcommon,frame hidden,colback=white,sharp corners,borderline west={1.5pt}{0pt}{#1!65},
-  left=3.5mm,right=0mm,top=0.4mm,bottom=0.4mm,before skip=5pt,after skip=5pt}}
-\newtcolorbox{khung}{stcommon,frame hidden,colback=white,boxrule=0pt,left=0mm,right=0mm,top=0mm,bottom=0mm,before skip=4pt,after skip=4pt}
+\tcbset{stcommon/.style={enhanced jigsaw,breakable,arc=\stgoc,left=0mm,right=0mm,top=0mm,bottom=0mm,boxrule=0pt,frame hidden,colback=white,before skip=4pt,after skip=4pt,parbox=false,before upper={\setlength{\parskip}{3pt}\raggedright}}}
+\newtcolorbox{luuy}{stcommon,coltext=stghi}
 \newtcolorbox{thect}[1]{stcommon,frame hidden,colback=white,boxrule=0pt,left=0mm,right=0mm,top=0mm,bottom=0mm,before skip=6pt,after skip=4pt,
   colbacktitle=white,coltitle=stch,titlerule=0pt,fonttitle=\stsans\bfseries,halign title=left,lefttitle=0mm,toptitle=0mm,bottomtitle=1mm,
   title={{\color{stch}\rule[0.15ex]{1.6mm}{1.6mm}}\hspace{1.8mm}#1}}
-\newtcolorbox{luuy}{stcommon,frame hidden,colback=white,boxrule=0pt,
-  left=0mm,right=0mm,top=0mm,bottom=0mm,before skip=4pt,after skip=4pt,coltext=stghi}
-\newtcolorbox{meo}{stvach={stch}{},unbreakable,coltext=stch,halign=center,fontupper=\stsans\bfseries\small}
 \newcommand{\nhanluuy}[1]{{\stsans\bfseries\color{stghi}#1}}
-% ================= KHUNG CONG THUC =================
+\BeforeBeginEnvironment{luuy}{\par\Needspace{3\baselineskip}}
+% ================= CONG THUC =================
 \newlength{\st@w}
-% A: cong thuc thuong = can giua, khong nen; cong thuc COT LOI = nen mau om sat (ctc), hoac tran dong khi noi dung 2 cot (ctw)
-% v10: cong thuc khong to nen. ct = ctc = ctw: can giua, mau chu stmuc.
 \newenvironment{ct}{\par\addvspace{4pt}\begingroup\setlength{\parskip}{2pt}\centering\color{stmuc}\normalsize\everymath{\displaystyle}}{\par\endgroup\addvspace{4pt}}
-\newenvironment{ctc}{\begin{ct}}{\end{ct}}
-% v28 (THU NGHIEM): cong thuc cot loi co nen nhat om sat noi dung. Bo het nen: doi \stnen thanh white.
 \newcommand{\stnen}{stch!8}
 \newsavebox{\st@hopnen}
 \newenvironment{ctn}{\par\addvspace{2.5pt}\begin{lrbox}{\st@hopnen}\color{stmuc}\normalsize\everymath{\displaystyle}\ignorespaces}{\unskip\end{lrbox}%
   {\centering\tcbox[enhanced,on line,frame hidden,boxrule=0pt,colback=\stnen,arc=1.2mm,left=3mm,right=3mm,top=0.9mm,bottom=0.9mm,boxsep=0pt]{\usebox{\st@hopnen}}\par}\addvspace{2.5pt}}
-\newenvironment{ctw}{\par\addvspace{4pt}\begingroup\setlength{\parskip}{2pt}\color{stmuc}\normalsize\everymath{\displaystyle}}{\par\endgroup\addvspace{4pt}}
 \newcommand{\vua}[1]{\adjustbox{max width=\linewidth}{#1}}
-\BeforeBeginEnvironment{luuy}{\par\Needspace{4\baselineskip}}
-% hai cong thuc canh nhau neu vua
-\newcommand{\hai}[2]{\par\settowidth{\st@w}{#1}\ifdim\st@w<0.46\linewidth\settowidth{\st@w}{#2}\ifdim\st@w<0.46\linewidth
-  \noindent\makebox[0.5\linewidth]{#1}\makebox[0.5\linewidth]{#2}\par\else#1\par#2\par\fi\else#1\par#2\par\fi}
 % ================= Y / DANH SACH =================
-% CHUAN: cap 1 = tam giac mau chuong; cap 2 = cham tron rong (khong dung gach ngang: de nham dau tru); muc co nhan (a), B1, TH1) = nhan dam mau chuong.
 \newcommand{\y}[1]{\par{\rightskip=0pt plus 4em\relax\noindent\hangindent=1.1em\hangafter=1\makebox[1.1em][l]{\color{stch!70}\raisebox{0.25ex}{\tiny$\blacktriangleright$}}#1\par}}
-% khoang cach dong cong thuc: 2 muc
-\newcommand{\stdongthap}{6pt}% dong mot tang
-\newcommand{\stdongcao}{9pt}% dong co phan so, lim, he
-% bang nhan - cong thuc (nhan trai; cong thuc cot phai can thang hang doc theo DAU cong thuc)
+\newcommand{\stdongthap}{6pt}
+\newcommand{\stdongcao}{9pt}
 \newcommand{\ybul}{\makebox[1.1em][l]{\color{stch!70}\raisebox{0.25ex}{\tiny$\blacktriangleright$}}}
-\newenvironment{nhanct}[1][41mm]{\par\addvspace{3pt}\noindent\renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{0pt}\begin{tabular}{@{}>{\raggedright\arraybackslash}m{#1}@{}>{\raggedright\arraybackslash\color{stmuc}$\displaystyle}m{\dimexpr\linewidth-#1}<{$}@{}}}{\end{tabular}\par\addvspace{3pt}}
+\newenvironment{nhanct}[1][41mm]{\par\addvspace{3pt}\setlength{\LTleft}{0pt}\setlength{\LTpre}{0pt}\setlength{\LTpost}{0pt}\renewcommand{\arraystretch}{1}\setlength{\extrarowheight}{0pt}\begin{longtable}{@{}>{\raggedright\arraybackslash}m{#1}@{}>{\raggedright\arraybackslash\color{stmuc}$\displaystyle}m{\dimexpr\linewidth-#1}<{$}@{}}}{\end{longtable}\par\addvspace{3pt}}
 \newcommand{\yy}[1]{\par{\rightskip=0pt plus 4em\relax\noindent\hspace*{1.1em}\hangindent=2.1em\hangafter=1\makebox[1em][l]{\color{stch}\raisebox{0.05ex}{$\circ$}}#1\par}}
 \newcommand{\yn}[2]{\par\noindent\hangindent=2.1em\hangafter=1\makebox[2.1em][l]{\stsans\bfseries\color{stch}#1}#2\par}
-% hai y canh nhau neu vua, neu khong thi xuong dong
-
 \newcommand{\caphai}[2]{\par\settowidth{\st@w}{\y@do{#1}}\ifdim\st@w<0.48\linewidth
   \settowidth{\st@w}{\y@do{#2}}\ifdim\st@w<0.48\linewidth
   \noindent\makebox[0.5\linewidth][l]{\y@do{#1}}\makebox[0.5\linewidth][l]{\y@do{#2}}\par
   \else\y{#1}\y{#2}\fi\else\y{#1}\y{#2}\fi}
 \def\y@do#1{\makebox[1.1em][l]{\color{stch!70}\raisebox{0.25ex}{\tiny$\blacktriangleright$}}#1}
+\newcommand{\hangnhan}{\\\noalign{\vskip\stdongthap}}
 % ================= HINH / BANG =================
 % ===== QUY TAC ANH: moi anh raster cung mot ti le (chu trong anh dong co). #1 rong = theo quy tac
 \newcommand{\sttile}{0.139}% 1 pt anh = 7.2 px goc
@@ -124,10 +105,7 @@
 \InputIfFileExists{tile_anh.tex}{}{}
 \newcommand{\stanh}[2][]{\ifcsname sttl@#2\endcsname\edef\st@tl{\csname sttl@#2\endcsname}\else\edef\st@tl{\sttile}\fi\includegraphics[scale=\st@tl,max width=\linewidth,#1]{#2}}
 \newcommand{\hinh}[2]{\par{\centering\ifstrempty{#1}{\stanh{#2}}{\includegraphics[width=#1]{#2}}\par}}
-\newcommand{\anh}[2]{\raisebox{-\height}{\includegraphics[width=#1]{#2}}}
-\newcommand{\hanghinh}[1]{\par\vspace{1pt}{\centering\adjustbox{max width=0.86\linewidth}{#1}\par}\vspace{1pt}}
-% ===== KHOI CHU TRAI - HINH PHAI: MOT quy tac chung =====
-% cot trai rong \sttrai, cot hinh rong \stphai; hinh can giua cot => moi hinh thang mot truc doc
+\newcommand{\hanghinh}[1]{\par\vspace{1pt}{\centering\adjustbox{max width=\linewidth}{#1}\par}\vspace{1pt}}
 \newcommand{\sttrai}{0.58}
 \newcommand{\stphai}{0.40}
 \newcommand{\trphai}[3][\sttrai]{\noindent\begin{minipage}[c]{#1\linewidth}\setlength{\parskip}{3pt}#2\end{minipage}\hfill
@@ -136,12 +114,10 @@
   \begin{minipage}[c]{\stphai\linewidth}\centering\ifstrempty{#2}{\stanh{#3}}{\includegraphics[width=#2]{#3}}\ifstrempty{#1}{}{\par\vspace{1pt}{\centering\footnotesize\color{stmuc}#1\par}}\end{minipage}\par\addvspace{3pt}}
 \arrayrulecolor{stke}
 \newcommand{\dau}{\rowcolor{stch!14}}
-% bang: 3 bo cai dat
-% phan so trong bang: dem tren tu, duoi mau => khong cham vien
 \let\stfracgoc\frac
 \newcommand{\stfracbang}[2]{\stfracgoc{\rule{0pt}{2.2ex}#1}{#2\rule[-0.9ex]{0pt}{0pt}}}
 \newcommand{\stphanso}{\let\frac\stfracbang\let\dfrac\stfracbang}
-\newcommand{\stbangthuong}{\stphanso\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}}% bang chu/so thuong
+\newcommand{\stbangthuong}{\stphanso\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}}
 \newcommand{\stbangluoi}{\stphanso\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{0pt}}% bang luoi tran dong (cot X)
 \newcommand{\stbangcao}{\stphanso\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{3pt}}% bang co phan so / chu nhieu dong
 \newenvironment{bang}[1]{\par\addvspace{3pt}\begingroup\centering\stbangthuong\setlength{\arrayrulewidth}{0.5pt}\begin{tabular}{#1}}{\end{tabular}\par\endgroup\addvspace{3pt}}
@@ -149,22 +125,25 @@
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \newcolumntype{M}[1]{>{\centering\arraybackslash}m{#1}}
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
-% ===== BANG KHAO SAT / SO SANH HAI TRUONG HOP (kieu da duyet o muc 4.4, 4.5): chi ke ngang manh, tieu de nen nhat, ten hang dam mau chuong
 \newcommand{\tenhang}[1]{{\stsans\bfseries\color{stch}#1}}
-\newenvironment{bangkhaosat}[2]{\par\addvspace{3pt}\begingroup\centering\small\stphanso
+\newenvironment{bangkhaosat}[2]{\par\begingroup\small\stphanso\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}%
   \renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{stch!35}%
-  \begin{tabular}{>{\raggedright\arraybackslash}m{23mm}M{0.375\linewidth}M{0.375\linewidth}}\dau & #1 & #2\\}{\end{tabular}\par\endgroup\arrayrulecolor{stke}}% \arrayrulecolor la lenh toan cuc: phai tra lai mau xam
-\newcommand{\ghichubang}[1]{\multicolumn{3}{P{\dimexpr\linewidth-8pt}}{#1}\\}
+  \begin{longtable}{|>{\raggedright\arraybackslash}m{23mm}|M{0.37\linewidth}|M{0.37\linewidth}|}\hline\dau & #1 & #2\\\hline\endhead}{\end{longtable}\endgroup\arrayrulecolor{stke}}
+% bang chi ke ngang, tieu de nen nhat
+\newenvironment{bangdong}[1]{\par\begingroup\small\stphanso\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}%
+  \renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{3pt}\setlength{\arrayrulewidth}{0.5pt}\arrayrulecolor{stch!35}%
+  \begin{longtable}{#1}\hline}{\end{longtable}\endgroup\arrayrulecolor{stke}}
+\newenvironment{bangdai}[2]{\begingroup\small\setlength{\tabcolsep}{3pt}\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}\renewcommand{\arraystretch}{1.25}\setlength{\extrarowheight}{2pt}\arrayrulecolor{stch!35}%
+  \begin{longtable}{#1}\hline\dau #2\\\hline\endhead}{\end{longtable}\endgroup\arrayrulecolor{stke}}
+\newcommand{\ghichubang}[1]{\multicolumn{3}{|P{\dimexpr23mm+0.74\linewidth+4\tabcolsep+2\arrayrulewidth}|}{#1}\\\hline}
 % ===== CHIEU CAO HANG cua bang cong thuc (kieu da duyet o muc 5.2): dat \hangcao{...} o dau MOI o
 \newcommand{\hcthuong}{8.1mm}% cong thuc mot tang
 \newcommand{\hcphanso}{11mm}% co phan so
 \newcommand{\hclon}{12.6mm}% co ngoac lon bao phan so
 \newcommand{\hangcao}[1]{\rule[\dimexpr2.5pt-0.5\dimexpr#1\relax\relax]{0pt}{#1}}
-% xuong hang trong nhanct
-\newcommand{\hangnhan}{\\\noalign{\vskip\stdongthap}}
 % ================= DAU / CHAN / TAI LAT =================
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-\fancyhead[LE]{\stpgch\ifnum\stpgn>0 \stsans\footnotesize\color{c\stpgn}Chương \stpgn\ \textperiodcentered\ \csname sttn\stpgn\endcsname\fi}
+\fancyhead[LE]{\stpgch\ifnum\stpgn>0 \stsans\footnotesize\color{c\stpgn}\stgoi\ \stpgn\ \textperiodcentered\ \csname sttn\stpgn\endcsname\fi}
 \fancyhead[RO]{\stpgch\ifnum\stpgn>0 \stsans\footnotesize\color{c\stpgn}\stpgmuc\fi}
 \fancyfoot[LE,RO]{\stpgch\stsans\bfseries\small\ifnum\stpgn>0 \color{c\stpgn}\else\color{stxam}\fi\thepage}
 \newcommand{\sttai}{\stpgch\ifnum\stpgn>0
@@ -194,4 +173,82 @@
 \renewcommand{\cfttoctitlefont}{\stsans\bfseries\LARGE\color{stmuc}}
 \RequirePackage[hidelinks,bookmarksopen]{hyperref}
 \AtBeginDocument{\abovedisplayskip=3pt\belowdisplayskip=3pt\color{stmuc}}
+% ===== LENH CU: chi de ban Toan 11 bien dich duoc, khong dung khi soan moi =====
+\newenvironment{ctc}{\begin{ct}}{\end{ct}}
+\newenvironment{ctw}{\par\addvspace{4pt}\begingroup\setlength{\parskip}{2pt}\color{stmuc}\normalsize\everymath{\displaystyle}}{\par\endgroup\addvspace{4pt}}
+\newcommand{\hai}[2]{\par\settowidth{\st@w}{#1}\ifdim\st@w<0.46\linewidth\settowidth{\st@w}{#2}\ifdim\st@w<0.46\linewidth
+  \noindent\makebox[0.5\linewidth]{#1}\makebox[0.5\linewidth]{#2}\par\else#1\par#2\par\fi\else#1\par#2\par\fi}
+\newcommand{\anh}[2]{\raisebox{-\height}{\includegraphics[width=#1]{#2}}}
+\newtcolorbox{meo}{stcommon,unbreakable,coltext=stch,halign=center,fontupper=\stsans\bfseries\small}
+% ===== CONG THUC CHIA COT =====
+% cot cong thuc: canh trai, cung mot truc doc trong ca cuon
+\newcommand{\stlui}{\hspace{1.1em}}
+\newcommand{\stcotA}{\dimexpr0.5\linewidth-0.55em\relax}
+\newcommand{\stcotB}{\dimexpr0.5\linewidth-0.55em\relax}
+\newcommand{\stcotba}{\dimexpr0.333\linewidth-0.37em\relax}
+% hang cong thuc chia cot: moi hang mot dong, ngat trang duoc
+\newcommand{\stcach}[1]{\par\vskip\dimexpr\csname stdong#1\endcsname-2pt\relax}
+\newcommand{\sto}[2]{\makebox[#1][l]{$\displaystyle #2$}}
+\newcommand{\hangmot}[1]{\par\noindent\stlui\sto{\dimexpr\linewidth-1.1em\relax}{#1}\par}
+\newcommand{\hangcot}[2]{\par\noindent\stlui\sto{\stcotA}{#1}\sto{\stcotB}{#2}\par}
+\newcommand{\hangba}[3]{\par\noindent\stlui\sto{\stcotba}{#1}\sto{\stcotba}{#2}\sto{\stcotba}{#3}\par}
+% hinh ve TikZ trong fig/FIGxxx.tex
+\newcommand{\stve}[2][]{\adjustbox{max width=\linewidth,#1}{\input{fig/#2.tex}}}
+\newcommand{\hinhphaive}[2]{\par\addvspace{3pt}\noindent\begin{minipage}[c]{\sttrai\linewidth}\setlength{\parskip}{3pt}\raggedright\renewcommand{\Needspace}[1]{}#2\end{minipage}\hfill
+  \begin{minipage}[c]{\stphai\linewidth}\centering\stve{#1}\end{minipage}\par\addvspace{3pt}}
+% ===== BANG THE BO GOC (v7) =====
+\newdimen\stpd\newdimen\stpv\stpv=1.3mm\newdimen\stHr\newdimen\sttam\newcount\stn\newcount\sti
+\newcount\stk \stk=0 \loop\advance\stk1 \expandafter\newbox\csname stbx\the\stk\endcsname \ifnum\stk<12 \repeat
+\def\stbx#1{\csname stbx#1\endcsname}
+% \stO{rong}{kieu h|l|n}{c|l}{s: co strut}{noi dung}
+\newcommand{\stO}[5]{\advance\stn1
+  \expandafter\edef\csname stw\the\stn\endcsname{\the\dimexpr#1\relax}\expandafter\def\csname stm\the\stn\endcsname{#2}%
+  \global\setbox\stbx{\the\stn}\vbox{\color@begingroup\hsize=\dimexpr#1-2\stpd\relax\linewidth=\hsize\columnwidth=\hsize\parindent0pt\parskip0pt\lineskiplimit=1.5pt\lineskip=2.5pt\relax
+    \ifx c#3\centering\else\raggedright\fi
+    \ifx h#2\color{white}\stsans\else\color{stmuc}\fi \ifx l#2\color{stch}\stsans\fi
+    \ifx s#4\noindent\strut #5\strut\else\noindent #5\fi\par\color@endgroup}%
+  \sttam=\dimexpr\ht\stbx{\the\stn}+\dp\stbx{\the\stn}\relax \ifdim\sttam>\stHr \stHr=\sttam\fi}
+\newcommand{\stR}[1]{\par\nointerlineskip\begingroup\stn=0 \stHr=0pt #1%
+  \advance\stHr by 2\stpv \ifdim\stHr<6.4mm \stHr=6.4mm\fi
+  \hbox{\sti=0 \loop\advance\sti1
+    \edef\stcw{\csname stw\the\sti\endcsname}\edef\stcm{\csname stm\the\sti\endcsname}%
+    \ifnum\sti>1 \kern-0.2pt{\if h\stcm\color{white!70!stch}\else\color{stch!30}\fi\vrule width0.4pt height\stHr depth0pt}\kern-0.2pt\fi
+    \if l\stcm{\color{stch!7}\vrule width\stcw height\stHr depth0pt}\kern-\stcw\fi
+    \hbox to\stcw{\hss\vbox to\stHr{\vss\copy\stbx{\the\sti}\vss}\hss}%
+    \ifnum\sti<\stn\repeat}\endgroup\par}
+\newcommand{\stke@}{\par\nointerlineskip{\color{stch!30}\hrule height0.4pt}\nointerlineskip\penalty0 }
+\newcommand{\stK}{\stke@}
+% \begin{stthe}[dem ngang]{tong rong cac cot}{hang tieu de, co the rong}
+\newenvironment{stthe}[3][2.2mm]{\par\addvspace{5pt}\stpd=#1\relax\small\stphanso
+  \def\sthead{#3}\ifx\sthead\empty\def\sttua{}\else\def\sttua{title={\sthead},title after break={\sthead},}\fi
+  \expandafter\sttmo\expandafter{\sttua}{#2}}{\endtcolorbox\par\addvspace{5pt}}
+\tcbset{stngat/.style={breakable}}
+\newcommand{\stnguyen}{\tcbset{stngat/.style={}}}\newcommand{\stroi}{\tcbset{stngat/.style={breakable}}}
+\newcommand{\sttmo}[2]{\tcolorbox[enhanced,stngat,center,width=\dimexpr#2+0.8pt\relax,arc=0.8mm,boxrule=0.4pt,colframe=stch!45,colback=white,colbacktitle=stch!70,coltitle=white,
+  left=0mm,right=0mm,top=0mm,bottom=0mm,boxsep=0mm,lefttitle=0mm,righttitle=0mm,toptitle=0mm,bottomtitle=0mm,titlerule=0mm,pad at break=0mm,parbox=false,before skip=0pt,after skip=0pt,#1]\parindent0pt\parskip0pt\relax}
+% phep chia da thuc dat tinh: cot thang theo bac, vach chia va gach ngang
+\RequirePackage{multirow}
+\newcommand{\stchiadt}[1]{{\small\arrayrulecolor{stmuc}\setlength{\arrayrulewidth}{0.5pt}\setlength{\arraycolsep}{2pt}\renewcommand{\arraystretch}{1.4}%
+  \(#1\)\arrayrulecolor{stke}}}
+% bang xet dau (TikZ): chi ke doc sau cot nhan; tai nghiem la vach manh di qua so 0
+% \stxetdau[cao hang tieu de, mm]{nghiem}{khoang}  -- hoanh do tinh bang mm, rong 100mm
+\newcommand{\stxetdau}[3][5.2]{\par\addvspace{5pt}{\parskip0pt\nointerlineskip\noindent\hfil
+  \begin{tikzpicture}[x=1mm,y=1mm,font=\small,every node/.style={inner sep=1pt}]
+    \begin{scope}\clip[rounded corners=0.8mm] (0,-5.2) rectangle (100,#1);
+      \fill[stch!70] (0,0) rectangle (100,#1);
+      \fill[stch!7] (0,-5.2) rectangle (11,0);
+    \end{scope}
+    \draw[white!70!stch,line width=0.4pt] (11,0)--(11,#1);
+    \draw[stch!45,line width=0.4pt] (11,0)--(11,-5.2);
+    \draw[stch!45,line width=0.4pt,rounded corners=0.8mm] (0,-5.2) rectangle (100,#1);
+    \node[white,font=\stsans\small] at (5.5,.5*#1) {\(x\)};
+    \node[stch,font=\stsans\small] at (5.5,-2.6) {\(f(x)\)};
+    \node[white,anchor=west] at (12.5,.5*#1) {\(-\infty\)};
+    \node[white,anchor=east] at (98.5,.5*#1) {\(+\infty\)};
+    \foreach \stx/\stl in {#2} {
+      \node[white] at (\stx,.5*#1) {\stl};
+      \draw[stmuc,line width=0.4pt] (\stx,0)--(\stx,-5.2);
+      \node[fill=white,text=stmuc,inner sep=1.2pt] at (\stx,-2.6) {\(0\)};}
+    \foreach \stx/\stl in {#3} {\node[stmuc,text height=1.6ex,text depth=0.45ex] at (\stx,-2.6) {\stl};}
+  \end{tikzpicture}\par}\addvspace{5pt}}
 \endinput

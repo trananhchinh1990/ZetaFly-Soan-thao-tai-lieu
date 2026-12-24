@@ -10,7 +10,8 @@ Dùng khi sản phẩm là chuyên đề, tài liệu theo chương hoặc theo 
 ## Đọc trước
 1. [`QUY_TAC_NOI_DUNG_CAU_TRUC.md`](QUY_TAC_NOI_DUNG_CAU_TRUC.md): cấu trúc chương, thứ tự câu, đánh số, hai bản.
 2. [`QUY_TAC_GIAO_DIEN_ZETAFLY.md`](QUY_TAC_GIAO_DIEN_ZETAFLY.md): thông số giao diện, lệnh, điều cấm.
-3. [`mau/parts/bai_mau.tex`](mau/parts/bai_mau.tex), [`mau/parts/de_mau.tex`](mau/parts/de_mau.tex): ví dụ viết đúng.
+3. [`../RA_SOAT_TOAN.md`](../RA_SOAT_TOAN.md): cách rà logic toán.
+4. [`mau/parts/bai_mau.tex`](mau/parts/bai_mau.tex), [`mau/parts/de_mau.tex`](mau/parts/de_mau.tex): ví dụ viết đúng.
 
 ## Làm
 1. Chép `mau/` thành thư mục mới. Không sửa `zetafly.cls`.

@@ -1,5 +1,7 @@
-% bia sau (trang cuoi, so trang phai la boi cua 4 de dong quyen)
+% bia sau (trang cuoi, tong so trang chan)
 \clearpage
+% le trang thi them trang ghi chu truoc bia sau
+\ifodd\value{page}\renewcommand{\sttai}{}\input{ghichu}\clearpage\fi
 \renewcommand{\sttai}{}% bo tai so chuong tren bia
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]

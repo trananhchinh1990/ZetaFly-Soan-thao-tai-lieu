@@ -27,6 +27,14 @@ QT=[('LOI','ep ngat trang (chi \\clearpage dau tep)',r'\\(newpage|pagebreak)\b')
 ('XEM','\\Needspace dat tay',r'\\[Nn]eedspace\*?\{'),
 ('XEM','\\enlargethispage',r'\\enlargethispage')]
 for m,t,p in QT: bao(m,t,tim(p))
+# bang xet dau lam bang bang thuong: mot o chi co -vo cuc, mot o chi co +vo cuc tren cung mot hang
+_tran=lambda c: re.sub(r'\\end\{\w+\}|\\[()\[\]]|\$|\\(quad|displaystyle|hline|dau)\b|[\s{}]','',c)
+xd=[]
+for m in re.finditer(r'\\begin\{(tabularx?|longtable|bang|bangdong|bangdai|array|stthe)\}.*?\\end\{\1\}',s,re.S):
+    for h in re.split(r'\\\\|\\stR\b',m[0]):
+        o=[_tran(c) for c in re.split(r'(?<!\\)&|\\stO\{[^}]*\}\{\w\}\{\w\}\{\w?\}',h)]
+        if any(c in ('-\\infty','−∞') for c in o) and any(c in ('+\\infty','+∞') for c in o): xd.append(s.count('\n',0,m.start())+1); break
+bao('LOI','bang xet dau ke bang bang thuong (dung \\stxetdau: ke doc bien -vo cuc va nghiem thanh cac o, sai logic)',xd)
 lg=D/(J+'.log')
 if lg.exists():
     L=lg.read_text(errors='replace')
@@ -35,13 +43,27 @@ pdf=D/(J+'.pdf')
 if pdf.exists():
     R=lambda *a: subprocess.run(a,capture_output=True,text=True).stdout
     n=int(re.search(r'Pages:\s+(\d+)',R('pdfinfo',str(pdf)))[1]); print('So trang:',n)
-    if n%4: bao('LOI','so trang khong chia het cho 4',[n])
-    rong=[]; mo=[]
+    if n%2: bao('LOI','so trang le: them trang ghi chu truoc bia sau (biasau.tex tu them)',[n])
+    rong=[]; mo=[]; de=[]
     for p in range(1,n):
         x=R('pdftotext','-f',str(p),'-l',str(p),'-bbox-layout',str(pdf),'-')
         H=float(re.search(r'page width="[\d.]+" height="([\d.]+)"',x)[1])
-        ln=[(float(a),float(b),re.sub('<[^>]+>|\\s+',' ',t).strip()) for a,b,t in re.findall(r'<line [^>]*yMin="([\d.]+)"[^>]*yMax="([\d.]+)">(.*?)</line>',x,re.S)]
+        ln=[(float(a),float(b),' '.join(re.sub('<[^>]+>',' ',t).split())) for a,b,t in re.findall(r'<line [^>]*yMin="([\d.]+)"[^>]*yMax="([\d.]+)">(.*?)</line>',x,re.S)]
+        so=[l for l in ln if l[2]==str(p) and l[0]>H-45]
+        if so and any(l[1]>so[-1][0]+2 for l in ln if l!=so[-1] and l[0]>H-90): de.append(p)
         ln=sorted(l for l in ln if l[1]<H-30)
-        if p>4 and ln and re.match(r'\d+\.\d+(\.\d+)?\s',ln[-1][2]): mo.append((p,ln[-1][2][:30]))
-    bao('XEM','de muc nam cuoi trang',mo)
+        if p>4 and ln:
+            cuoi=' '.join(l[2] for l in ln if l[1]>max(x[1] for x in ln)-3)
+            if re.match(r'\d+\.\d+(\.\d+)?\s',cuoi) or cuoi.endswith(':'): mo.append((p,cuoi[:30]))
+        # khoang trong chan trang (tinh ca hinh): anh xam 40 dpi, bo le va dong so trang
+        if 4<p<n-1:
+            g=subprocess.run(['pdftoppm','-gray','-r','40','-f',str(p),'-l',str(p),str(pdf)],capture_output=True).stdout
+            h=re.match(rb'P5\s+(\d+)\s+(\d+)\s+255\s',g)
+            if h:
+                w,c=int(h[1]),int(h[2]); d=g[h.end():]; day=int(c*0.945); y=day-1
+                while y>0 and min(d[y*w+int(w*.09):y*w+int(w*.91)])>=235: y-=1
+                if (day-y)/day>0.10: rong.append((p,f'{(day-y)/day:.0%}'))
+    bao('XEM','de muc hoac cau dan (ket thuc bang dau hai cham) nam cuoi trang',mo)
+    bao('XEM','chan trang trong hon 10% (keo noi dung trang sau len)',rong)
+    bao('XEM','noi dung cham dong so trang',de)
 print(f'KET QUA: {loi} loi, {xem} cho can xem'); sys.exit(1 if loi else 0)

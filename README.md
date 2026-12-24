@@ -12,9 +12,9 @@ Kho kĩ năng soạn tài liệu Toán bằng LaTeX: quy tắc, mẫu và công 
 | Khổ, cỡ chữ | A4, 12pt | A5, 10pt |
 | Giao diện | `zetafly.cls` | `sotay.sty` |
 | Sản phẩm | Bản giáo viên, bản học sinh | PDF A5, bản in A4 gấp đôi |
-| Tài liệu gốc | Toán 12, nguyên hàm và tích phân | Sổ tay Toán 11 |
+| Tài liệu gốc | Toán 12, nguyên hàm và tích phân | Sổ tay Toán 10, 11, 12 |
 
-Mỗi thư mục gồm: `SKILL.md` (bắt đầu từ đây), các tệp `QUY_TAC_*.md`, `mau/` (biên dịch được ngay), `cong-cu/`.
+Mỗi thư mục gồm: `SKILL.md` (bắt đầu từ đây), các tệp `QUY_TAC_*.md`, `mau/` (biên dịch được ngay), `cong-cu/`. Dùng chung: [`RA_SOAT_TOAN.md`](RA_SOAT_TOAN.md), cách rà logic toán.
 
 ## Dùng với AI
 

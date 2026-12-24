@@ -11,7 +11,7 @@ BO = {
 if len(sys.argv) != 2 or sys.argv[1] not in BO:
     sys.exit(__doc__)
 k = sys.argv[1]
-ra = [(G / 'AGENTS.md').read_text(encoding='utf-8')]
+ra = [(G / 'AGENTS.md').read_text(encoding='utf-8'), '\n\n---\n\n# TỆP: RA_SOAT_TOAN.md\n\n' + (G / 'RA_SOAT_TOAN.md').read_text(encoding='utf-8').strip()]
 for t in BO[k]:
     s = (G / k / t).read_text(encoding='utf-8').strip()
     ra.append(f'\n\n---\n\n# TỆP: {k}/{t}\n\n' + (f'```latex\n{s}\n```' if t.endswith('.tex') else s))

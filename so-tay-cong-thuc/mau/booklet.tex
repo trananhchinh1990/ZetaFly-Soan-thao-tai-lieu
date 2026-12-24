@@ -1,0 +1,18 @@
+% A4 gap doi can boi cua 4: phan thieu la trang ghi chu chen truoc bia sau (chi trong tep nay)
+% bien dich main.tex va ghichu_trang.tex truoc
+\documentclass{article}
+\usepackage[a4paper,landscape]{geometry}
+\usepackage{pdfpages}
+\newcount\n \newcount\truoc \newcount\thieu \newcount\i
+\begin{document}
+\n=\XeTeXpdfpagecount "main.pdf" \relax
+\truoc=\numexpr\n-1\relax
+\thieu=\numexpr(\n+3)/4*4-\n\relax
+% (\numexpr chia co lam tron nen tinh bang \divide)
+\i=\numexpr\n+3\relax \divide\i 4 \multiply\i 4 \thieu=\numexpr\i-\n\relax
+\def\ds{main.pdf,1-\the\truoc}
+\i=0 \loop\ifnum\i<\thieu \advance\i 1 \edef\ds{\ds,ghichu_trang.pdf,1}\repeat
+\edef\ds{\ds,main.pdf,\the\n}
+\edef\lenh{\noexpand\includepdfmerge[booklet=true]{\ds}}
+\lenh
+\end{document}
