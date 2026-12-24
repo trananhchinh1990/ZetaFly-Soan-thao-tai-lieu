@@ -173,7 +173,10 @@
 \renewcommand{\cfttoctitlefont}{\stsans\bfseries\LARGE\color{stmuc}}
 \RequirePackage[hidelinks,bookmarksopen]{hyperref}
 \AtBeginDocument{\abovedisplayskip=3pt\belowdisplayskip=3pt\color{stmuc}}
-% ===== LENH CU: chi de ban Toan 11 bien dich duoc, khong dung khi soan moi =====
+% ===== LENH CU: giu cho nguon Toan 11, khong dung khi soan moi =====
+\definecolor{stluuy}{HTML}{9A5B00}\definecolor{stluuynen}{HTML}{FFF5DF}
+\tcbset{othua/.style={enhanced,colback=white,frame hidden,boxrule=0pt,arc=1.2mm,left=1mm,right=1mm,top=1mm,bottom=1mm,halign=center,valign=center}}
+\newtcolorbox{khung}{stcommon}
 \newenvironment{ctc}{\begin{ct}}{\end{ct}}
 \newenvironment{ctw}{\par\addvspace{4pt}\begingroup\setlength{\parskip}{2pt}\color{stmuc}\normalsize\everymath{\displaystyle}}{\par\endgroup\addvspace{4pt}}
 \newcommand{\hai}[2]{\par\settowidth{\st@w}{#1}\ifdim\st@w<0.46\linewidth\settowidth{\st@w}{#2}\ifdim\st@w<0.46\linewidth
