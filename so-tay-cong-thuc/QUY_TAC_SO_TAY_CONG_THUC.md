@@ -1,4 +1,4 @@
-# Quy tắc soạn sổ tay công thức (v2.2)
+# Quy tắc soạn sổ tay công thức (v2.3)
 
 Rút ra từ Sổ tay công thức Toán 10, 11, 12 (tháng 12/2026). Đây là quy tắc người dùng đã yêu cầu hoặc đã duyệt. Mã viết đúng của từng thành phần: `mau/noidung.tex`. Thông số bằng số, bìa, bẫy kĩ thuật, phương án đã bỏ: `THAM_KHAO.md`.
 
@@ -85,6 +85,30 @@ Cấp 1: ▸ (`\y`). Cấp 2: ○ (`\yy`). Có nhãn a), 1), TH1:, B1: (`\yn`). 
 2. Chủ đề 1 bắt đầu ở trang mới, chủ đề khác chạy tiếp ngay sau.
 3. Đề mục đi kèm ít nhất vài dòng nội dung; định nghĩa đi cùng công thức, chữ đi cùng hình.
 4. Lấp chỗ trống bằng cách cho bảng dài ngắt trang, đặt bảng cạnh chữ. Không đổi thứ tự nội dung.
+
+### B7. Phương pháp và công thức trình bày bằng sơ đồ
+Mục tiêu: học sinh nhìn vào biết phải làm gì, theo thứ tự nào; sơ đồ và hình thay cho lời giảng. Ít chữ, nhiều hình.
+
+**Khung của một mục phương pháp:** Bài toán (hoặc Định lí) → sơ đồ các bước → hình ở đúng bước → Chú ý.
+1. Bài toán nêu ở dạng tổng quát (`ax+by≥c`), không dùng số cụ thể. Định lí ghi đủ giả thiết rồi mới đến kết luận.
+2. Mỗi bước là một hành động ngắn, các bước nối bằng mũi tên.
+3. Hình đặt ngay tại bước nó minh họa (cạnh hoặc dưới), không dồn thành một hàng riêng ở cuối. Hình tổng quát, có trục Oxy, thu gọn vừa phải cho hài hòa với sơ đồ.
+4. Chú ý: gom các trường hợp làm tương tự và ngoại lệ, không nhắc lại cách làm.
+
+**Chọn hình thức theo loại nội dung**
+
+| Nội dung | Cách trình bày |
+|---|---|
+| Quy trình giải | Các bước nối bằng mũi tên |
+| Đúng/sai, hai trường hợp | Sơ đồ rẽ nhánh "Nếu … thì …" |
+| Nhiều kết quả đi cùng nhau (S, P) | Ngoặc nhọn, mỗi đại lượng một hàng |
+| So sánh nhiều trường hợp | Bảng; công thức định nghĩa (`Δ=b²−4ac`) ghi thẳng ở tiêu đề cột, không viết "theo Δ" |
+| Một kiến thức có nhiều ứng dụng | Sơ đồ tư duy: gốc → các nhánh, mỗi nhánh một ô có tên |
+
+Hộp của sơ đồ được có viền mảnh, nền nhạt và dùng `\footnotesize` (ngoại lệ của B1.1, B1.2). Vẽ bằng TikZ trong `fig/FIGxxx.tex`, chèn bằng `\stve`.
+Bỏ bớt ví dụ, bảng, hộp đang có vẫn phải xin duyệt (A1).
+
+**Tự kiểm:** che phần chữ đi, nhìn sơ đồ và hình vẫn hiểu cách làm; hình đúng bước và đúng toán; công thức đủ giả thiết; mục nên gọn trong một trang.
 
 ## C. BẢNG LỆNH
 
