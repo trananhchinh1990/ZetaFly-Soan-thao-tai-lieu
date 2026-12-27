@@ -1,4 +1,4 @@
-# Quy tắc soạn sổ tay công thức (v2.3)
+# Quy tắc soạn sổ tay công thức (v2.4)
 
 Rút ra từ Sổ tay công thức Toán 10, 11, 12 (tháng 12/2026). Đây là quy tắc người dùng đã yêu cầu hoặc đã duyệt. Mã viết đúng của từng thành phần: `mau/noidung.tex`. Thông số bằng số, bìa, bẫy kĩ thuật, phương án đã bỏ: `THAM_KHAO.md`.
 
@@ -104,6 +104,15 @@ Mục tiêu: học sinh nhìn vào biết phải làm gì, theo thứ tự nào;
 | Nhiều kết quả đi cùng nhau (S, P) | Ngoặc nhọn, mỗi đại lượng một hàng |
 | So sánh nhiều trường hợp | Bảng; công thức định nghĩa (`Δ=b²−4ac`) ghi thẳng ở tiêu đề cột, không viết "theo Δ" |
 | Một kiến thức có nhiều ứng dụng | Sơ đồ tư duy: gốc → các nhánh, mỗi nhánh một ô có tên |
+
+**Hình và sơ đồ**
+1. Các đường khác nhau tô màu khác nhau, không chỉ phân biệt bằng nét liền và nét đứt.
+2. Sơ đồ sang trang: cuối trang ghi "còn tiếp ở trang sau", đầu trang sau lặp tên gốc kèm "(tiếp)", không cắt đôi một nhánh.
+3. Dùng hình gợi liên tưởng: đồng xu; chấm đen là phần tử được chọn, chấm rỗng là không được chọn; mũi tên chỉ cách sắp xếp; dãy lược bớt phần tử ghi "⋯".
+4. Bỏ chữ lặp lại điều hình đã thể hiện; nét vẽ không đè lên chữ, ký hiệu.
+5. Sổ tay nguồn đã trình bày tốt thì dùng lại, không vẽ mới.
+
+**Phủ chương trình:** sổ tay theo chương trình học phải có đủ kiến thức nêu trong yêu cầu cần đạt của Chương trình 2018.
 
 Hộp của sơ đồ được có viền mảnh, nền nhạt và dùng `\footnotesize` (ngoại lệ của B1.1, B1.2). Vẽ bằng TikZ trong `fig/FIGxxx.tex`, chèn bằng `\stve`.
 Bỏ bớt ví dụ, bảng, hộp đang có vẫn phải xin duyệt (A1).
