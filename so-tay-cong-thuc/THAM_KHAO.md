@@ -106,3 +106,6 @@ Chỉ sửa trong `sotay.sty`, không sửa rải rác trong nội dung.
 | Bảng kẻ lưới xám, dải màu xen kẽ, cột nhãn hai gạch đậm | Người dùng chọn thẻ bo góc |
 | Bảng thẻ bo góc lớn, viền dày, màu đậm đặc, tiêu đề in đậm | Bo rất nhẹ, viền mảnh, màu nhạt đi, không in đậm |
 | Khối 2 cột căn theo dấu "=" | Căn đầu công thức |
+| Thu nhỏ, chừa chỗ riêng từng hình, từng trang để lấp chỗ trống | Người dùng yêu cầu luật chung (B6) |
+| Chừa chỗ trước mọi đề mục đứng trước bảng, hình theo số dòng ước lượng | Thừa trang, nhiều trang hở hơn |
+| Công cụ tự dựng nhiều vòng, so trang đề mục với trang khối sau rồi chừa thêm | Chạy rất lâu, không hội tụ tốt, thêm trang |

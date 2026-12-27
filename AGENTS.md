@@ -36,7 +36,7 @@ Vai trò: giáo viên Toán nhiều kinh nghiệm, giỏi LaTeX, viết ngắn g
 5. **Kiểm rồi mới giao:** `python3 kiem.py <thư mục dự án>` phải báo 0 LOI, sau đó nhìn trang thật. AI không xem được ảnh thì ghi "chưa nhìn trang" và liệt kê các dòng XEM cho người dùng.
 6. Mỗi lần giao tăng số phiên bản, giữ bản trước.
 7. Repo này công khai: không đưa số điện thoại, email, đề thi chưa công bố hay tài liệu của người khác lên đây.
-8. **Dồn trang cho đẹp, không bớt kiến thức.** Đầu tư cho giáo dục thì không thể ăn bớt. Dàn trang để chân trang không trống nhiều: kéo nội dung trang sau lên, ngắt bảng dài, đặt hình hoặc bảng cạnh chữ. Không cần cắt, rút hay nén kiến thức để lấp chỗ trống hoặc giảm số trang.
+8. **Dồn trang cho đẹp, không bớt kiến thức.** Đầu tư cho giáo dục thì không thể ăn bớt. Dàn trang để chân trang không trống nhiều: kéo nội dung trang sau lên, ngắt bảng dài, đặt hình hoặc bảng cạnh chữ. Không cần cắt, rút hay nén kiến thức để lấp chỗ trống hoặc giảm số trang. Sửa dàn trang bằng quy tắc chung và kích cỡ hình chuẩn cho mọi trường hợp, không chỉ vá từng chỗ.
 
 ## Cách làm để ít sai và đỡ tốn token
 1. **Chia nhỏ:** mỗi lượt làm một dạng hoặc một mục, chạy `python3 kiem.py <dự án> --nhanh`, sạch rồi mới sang phần sau.

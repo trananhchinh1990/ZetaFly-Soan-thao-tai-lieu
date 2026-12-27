@@ -71,7 +71,7 @@ Cấp 1: ▸ (`\y`). Cấp 2: ○ (`\yy`). Có nhãn a), 1), TH1:, B1: (`\yn`). 
 2. Rộng từng cột đặt theo nội dung; tổng rộng các cột = số mm khai ở `stthe`, tối đa 126 mm. Bảng cùng loại đứng gần nhau dùng chung bề rộng.
 3. Giá trị dùng chung cho nhiều hàng thì gộp. Phân số không chạm đường kẻ. Trong một bảng, mọi công thức cùng cỡ.
 4. Các hệ `cases` nằm ở nhiều hàng của cùng một cột: thẳng mép trái dấu ngoặc bằng `\thang`, `\stdo`.
-5. Bảng tự ngắt sang trang kế và lặp lại tiêu đề. Không để lẻ một hàng đầu hoặc một hàng cuối. Bảng ngắn cần giữ nguyên: đặt giữa `\stnguyen` và `\stroi`.
+5. Bảng tự ngắt sang trang kế và lặp lại tiêu đề. Không để lẻ một hàng đầu hoặc một hàng cuối. Giữ bằng luật chung ở B6, không ép từng bảng.
 
 ### B5. Hình
 1. Hình đứng riêng: giữa trang; nhiều hình một hàng cách nhau 4 mm. Hình cạnh chữ: chữ trái, hình phải.
@@ -85,6 +85,22 @@ Cấp 1: ▸ (`\y`). Cấp 2: ○ (`\yy`). Có nhãn a), 1), TH1:, B1: (`\yn`). 
 2. Chủ đề 1 bắt đầu ở trang mới, chủ đề khác chạy tiếp ngay sau.
 3. Đề mục đi kèm ít nhất vài dòng nội dung; định nghĩa đi cùng công thức, chữ đi cùng hình.
 4. Lấp chỗ trống bằng cách cho bảng dài ngắt trang, đặt bảng cạnh chữ. Không đổi thứ tự nội dung.
+
+**Luật chung, không chỉnh cục bộ.** Gặp lỗi dàn trang thì tìm quy tắc và tham số đúng cho mọi trường hợp, rồi dựng lại cả sổ. Không sửa riêng từng hình, từng trang.
+
+| Đối tượng | Luật | Giá trị đã thử (A5, 10pt) |
+|---|---|---|
+| Hình TikZ | Một tỉ lệ chung cho mọi hình, để cỡ chữ trong hình đều nhau | 93% |
+| Hình trong ô bảng | Một khung chung: vừa bề rộng ô, có trần rộng và cao | 22 × 18 mm |
+| Hình lớn đứng riêng | Một trần chiều cao chung | 0,45 chiều cao trang chữ |
+| Ảnh chèn một hàng | Một chiều cao chung | 28 mm |
+| Bảng | Được ngắt trang; cấm ngắt sau hàng đầu và trước hàng cuối (`\penalty10000` ở đường kẻ đó) | mỗi phần ≥ 2 hàng |
+| Tiêu đề nhỏ (`\nhan`, `\nhanl`) | Kéo theo một số dòng chung | 4 dòng |
+| Câu dẫn kết thúc bằng dấu hai chấm | Không ngắt trang ngay sau (`\nobreak`, do công cụ sinh mã chèn) | |
+
+- Chọn giá trị: dựng vài bộ tham số, đo số trang và số trang hở trên 10%, rồi xem bằng mắt. Thêm bớt nội dung thì đo lại, vì đổi nhẹ tỉ lệ có thể lệch 2 trang.
+- Luật chung chưa giữ được **đề mục đứng trước bảng hoặc hình không cắt được**: bảng thẻ và hình vẫn nhảy sang trang sau dù đã cấm ngắt. Phải soát riêng lỗi này và báo người dùng các trang còn mắc.
+- Các luật trên chưa có sẵn trong `mau/` và `kiem_sotay.py`; dự án nào dùng thì khai trong tệp của dự án.
 
 ### B7. Phương pháp và công thức trình bày bằng sơ đồ
 Mục tiêu: học sinh nhìn vào biết phải làm gì, theo thứ tự nào; sơ đồ và hình thay cho lời giảng. Ít chữ, nhiều hình.
