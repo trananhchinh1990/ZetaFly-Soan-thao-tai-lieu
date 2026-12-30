@@ -33,6 +33,7 @@ Dùng cho chuyên đề, tài liệu theo chương hoặc theo bài, bộ bài t
 python3 tai-lieu-hoc-tap/cong-cu/nhap_mathdb.py <gói MathDB> <dự án> --ten bai1
 ```
 - Đổi câu hỏi sang `\choice`, `\choiceTF`, `\shortans`, `\loigiai`; chép hình; tự thêm `\input` vào hai tệp main; giữ mã câu. Không gõ lại câu bằng tay.
+- Nhận cả gói cũ (nhãn đúng gạch chân) và gói kiểu mới (`\mdphuongan`, `\mdmenhde`, đáp án ở `%[answer]`). `cong-cu/doc_cau.py` là bản chép nguyên văn từ Mathtools, không sửa ở đây.
 - Gói có "Dạng 1, 2…" thành bài theo dạng; gói có PHẦN I, II, III thành đề ôn tập.
 - Công cụ tự so công thức và chữ với gói gốc. **LOI** là có câu mất nội dung hoặc thiếu đáp án, phải sửa. **XEM** gồm cả lỗi nguồn mà Mathtools còn để ngỏ: hỏi người dùng, không tự quyết.
 - Sau đó mới sắp dạng, chọn ví dụ mẫu, thêm lý thuyết theo quy tắc nội dung.
