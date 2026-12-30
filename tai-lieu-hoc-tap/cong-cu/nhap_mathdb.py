@@ -18,7 +18,8 @@ if not (G/'main.tex').is_file(): dung(f'khong co {G}/main.tex')
 if not (D/'main.tex').is_file() or 'zetafly' not in (D/'main.tex').read_text(encoding='utf-8'): dung(f'{D} khong phai du an zetafly (chep tai-lieu-hoc-tap/mau truoc)')
 ra=D/'parts'/f'{ten}.tex'
 if ra.exists() and not ghide: dung(f'da co {ra}: dat --ten khac, hoac them --ghi-de')
-S=(G/'main.tex').read_text(encoding='utf-8')
+import doc_cau   # ban chep NGUYEN VAN cua ZetaFlyer-Mathtools/doc_cau.py: sua o repo do roi chep sang, khong sua o day
+S=doc_cau.mo_goi((G/'main.tex').read_text(encoding='utf-8'))   # goi kieu moi (\mdphuongan, \mdmenhde, \mdchigv) -> nhan nhu goi cu
 if '\\begin{document}' not in S or not re.search(r'\\begin\{ex\}\{',S): dung('main.tex khong co ban ghi \\begin{ex}{ma}: khong phai goi MathDB')
 loi=[]; xem=[]; bo=collections.Counter()
 dau,than=S.split('\\begin{document}',1); than=than.split('\\end{document}')[0]
